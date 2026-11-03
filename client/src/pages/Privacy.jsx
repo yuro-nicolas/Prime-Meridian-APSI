@@ -53,9 +53,10 @@ export function Privacy() {
         </p>
         <p>
           When you use the site, these services may also receive technical details such as your IP
-          address. We briefly use IP addresses to limit repeated login attempts and messages. If a
-          listing shows a photo hosted on another website, or you follow a map or video link, that
-          website receives this information too, under its own privacy policy.
+          address. We briefly use IP addresses to limit repeated login attempts and messages. Listing
+          photos are stored with Cloudinary, which receives these details when your browser loads
+          them. If a listing shows a photo hosted on another website, or you follow a map or video
+          link, that website receives this information too, under its own privacy policy.
         </p>
 
         <h3>How long we keep it</h3>

@@ -2,6 +2,8 @@ import { Router } from "express";
 import * as Properties from "../db/properties.js";
 import { requireAdmin, isAdminRequest } from "../middleware/adminAuth.js";
 import { VALID_STATUSES, VALID_CATEGORIES } from "../db/properties.js";
+import { parsePhotoUrls, removedUrls } from "../lib/cloudinary.js";
+import { cleanUpPhotos } from "../lib/photoCleanup.js";
 
 export const propertiesRouter = Router();
 
@@ -70,9 +72,14 @@ propertiesRouter.put("/:id", requireAdmin, async (req, res, next) => {
   try {
     const error = validate(req.body);
     if (error) return res.status(400).json({ error });
+    const before = await Properties.getById(req.params.id, { includePrivate: true });
     const updated = await Properties.update(req.params.id, req.body);
     if (!updated) return res.status(404).json({ error: "Property not found" });
     res.json(updated);
+    // A request that didn't send a photo list isn't asking to remove photos.
+    if (before && "photo_urls" in req.body) {
+      cleanUpPhotos(removedUrls(before.photo_urls, updated.photo_urls));
+    }
   } catch (err) {
     next(err);
   }
@@ -81,9 +88,11 @@ propertiesRouter.put("/:id", requireAdmin, async (req, res, next) => {
 // DELETE /properties/:id — admin only
 propertiesRouter.delete("/:id", requireAdmin, async (req, res, next) => {
   try {
+    const before = await Properties.getById(req.params.id, { includePrivate: true });
     const deleted = await Properties.remove(req.params.id);
     if (!deleted) return res.status(404).json({ error: "Property not found" });
     res.status(204).send();
+    cleanUpPhotos(parsePhotoUrls(before?.photo_urls));
   } catch (err) {
     next(err);
   }

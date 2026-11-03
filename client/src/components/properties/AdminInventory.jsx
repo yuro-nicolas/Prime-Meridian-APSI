@@ -1,4 +1,4 @@
-import { fmtPrice, propertyName, parsePhotoUrls } from "../../lib/api";
+import { fmtPrice, propertyName, parsePhotoUrls, photoUrl } from "../../lib/api";
 import { HouseIllustration } from "../ui/HouseIllustration";
 import { StatusBadge } from "../ui/StatusBadge";
 import "./AdminInventory.css";
@@ -23,7 +23,7 @@ export function AdminInventory({ properties, onEdit, onToggleVisibility, onDelet
           <div className="admin-card" key={p.id}>
             <button className="admin-card__figure" onClick={() => onEdit(p.id)} aria-label={`Edit ${propertyName(p)}`}>
               {photos[0]
-                ? <img src={photos[0]} alt="" />
+                ? <img src={photoUrl(photos[0], 600)} alt="" />
                 : <HouseIllustration style={p.style || "cottage"} />}
             </button>
 

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { STATUSES, CATEGORIES, STYLES } from "./propertyFormConstants";
+import { PhotoUploader } from "./PhotoUploader";
 import "./PropertyForm.css";
 
 const NUMERIC_FIELDS = ["price", "lot_area_sqm", "floor_area_sqm", "beds", "baths"];
@@ -12,6 +13,7 @@ const NUMERIC_FIELDS = ["price", "lot_area_sqm", "floor_area_sqm", "beds", "bath
  */
 export function PropertyForm({ mode, initialValues, onSubmit, onCancel, error }) {
   const [values, setValues] = useState(initialValues);
+  const [uploading, setUploading] = useState(false);
 
   function set(field, value) {
     setValues((v) => ({ ...v, [field]: value }));
@@ -140,14 +142,11 @@ export function PropertyForm({ mode, initialValues, onSubmit, onCancel, error })
 
       <fieldset className="property-form__section">
         <legend>Photos &amp; video</legend>
-        <div className="form-field">
-          <label htmlFor="pf-photos">Photo links</label>
-          <textarea id="pf-photos" rows={3} placeholder={"One image URL per line"} value={values.photo_urls} onChange={(e) => set("photo_urls", e.target.value)} />
-          <span className="form-field__note">
-            Paste one link per line (host the photos anywhere — Google Drive, Facebook, Imgur —
-            and paste the direct image link). Leave blank to show a placeholder illustration instead.
-          </span>
-        </div>
+        <PhotoUploader
+          value={values.photo_urls}
+          onChange={(photos) => set("photo_urls", photos)}
+          onBusyChange={setUploading}
+        />
         <div className="form-field">
           <label htmlFor="pf-video">Video link</label>
           <input id="pf-video" type="url" placeholder="YouTube or Facebook video link" value={values.video_url} onChange={(e) => set("video_url", e.target.value)} />
@@ -157,7 +156,7 @@ export function PropertyForm({ mode, initialValues, onSubmit, onCancel, error })
           <select id="pf-style" value={values.style} onChange={(e) => set("style", e.target.value)}>
             {STYLES.map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
-          <span className="form-field__note">Only shown when no photo links are given above.</span>
+          <span className="form-field__note">Only shown when the listing has no photos.</span>
         </div>
       </fieldset>
 
@@ -178,8 +177,8 @@ export function PropertyForm({ mode, initialValues, onSubmit, onCancel, error })
       </fieldset>
 
       <div className="property-form__actions">
-        <button type="submit" className="btn btn--primary">
-          {mode === "edit" ? "Save changes" : "Add listing"}
+        <button type="submit" className="btn btn--primary" disabled={uploading}>
+          {uploading ? "Waiting for photos…" : mode === "edit" ? "Save changes" : "Add listing"}
         </button>
         {mode === "edit" && (
           <button type="button" className="btn btn--ghost" onClick={onCancel}>Cancel</button>

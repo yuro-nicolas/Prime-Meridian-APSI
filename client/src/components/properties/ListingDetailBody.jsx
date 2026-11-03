@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { fmtArea, fmtPrice, propertyLocation, propertyName, parsePhotoUrls, parseFeatures } from "../../lib/api";
+import { fmtArea, fmtPrice, propertyLocation, propertyName, parsePhotoUrls, parseFeatures, photoUrl } from "../../lib/api";
 import { PHONE, PHONE_HREF } from "../../lib/contact";
 import { Content } from "../ui/Content";
 import { StatusBadge } from "../ui/StatusBadge";
@@ -39,7 +39,7 @@ export function ListingDetailBody({ property: p, inModal = false }) {
       <div className="detail__gallery">
         <div className="detail__figure">
           {photos.length > 0
-            ? <img src={photos[activePhoto]} alt={`${name}, photo ${activePhoto + 1} of ${photos.length}`} width="1280" height="720" />
+            ? <img src={photoUrl(photos[activePhoto], 1400)} alt={`${name}, photo ${activePhoto + 1} of ${photos.length}`} width="1280" height="720" />
             : <HouseIllustration style={p.style} />}
           {p.status && <span className="detail__status"><StatusBadge status={p.status} /></span>}
           {photos.length > 1 && (
@@ -74,7 +74,7 @@ export function ListingDetailBody({ property: p, inModal = false }) {
                 aria-label={`Show photo ${i + 1}`}
                 aria-current={i === activePhoto}
               >
-                <img src={url} alt="" loading="lazy" decoding="async" />
+                <img src={photoUrl(url, 200)} alt="" loading="lazy" decoding="async" />
               </button>
             ))}
           </div>

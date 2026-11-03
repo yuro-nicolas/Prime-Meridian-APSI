@@ -58,6 +58,7 @@ None of these are committed. Copy each `.env.example` to `.env` and fill it in l
 | `ADMIN_USERNAME` | server | the admin login name |
 | `ADMIN_PASSWORD_HASH` | server | `salt:hash` from `scripts/generate-password-hash.js`. Never the plain password |
 | `CORS_ORIGIN` | server | the only site allowed to call the API: `http://localhost:5173` locally, the Vercel URL when deployed. Always set it: if it is missing, the API allows every site |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | server | listing photo uploads, from Cloudinary's Settings, API Keys. The secret stays on the server. Without them, photos can only be added by link |
 | `NODE_ENV` | server | `development` locally, `production` on Render |
 | `PORT` | server | port for the API. Local only; Render sets it itself |
 | `VITE_API_BASE` | client | URL of the API, no trailing slash. Built into the JavaScript, so never put a secret here |
@@ -91,7 +92,7 @@ Example:
 ## Deploying
 
 - **Database (Neon):** create a project, then run `schema.sql` and `seed.sql` in the SQL editor. Copy the connection string.
-- **API (Render):** new Web Service from this repository. Root directory `server`, build command `npm install`, start command `node server.js`. Set `DATABASE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `CORS_ORIGIN` (the Vercel URL, no trailing slash) and `NODE_ENV=production` in the Environment tab.
+- **API (Render):** new Web Service from this repository. Root directory `server`, build command `npm install`, start command `node server.js`. Set `DATABASE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `CORS_ORIGIN` (the Vercel URL, no trailing slash), the three `CLOUDINARY_` values and `NODE_ENV=production` in the Environment tab.
 - **Client (Vercel):** import this repository. Root directory `client`, framework preset Vite. Set `VITE_API_BASE` to the Render URL, then redeploy. `client/vercel.json` sends every path to `index.html` so page refreshes work.
 
 There is no GitHub Actions workflow: Vercel and Render deploy straight from the repository. Render's free tier sleeps when idle, so the first request after a while can take up to a minute.
@@ -113,7 +114,8 @@ There is no GitHub Actions workflow: Vercel and Render deploy straight from the 
       vercel.json
     server/                     Express API
       server.js                 app setup, CORS, routes, error handler
-      routes/                   properties, inquiries, admin login
+      routes/                   properties, inquiries, admin login, photo uploads
+      lib/cloudinary.js         signs photo uploads and deletes photos; the browser never sees the secret
       lib/inquiryValidation.js  messaging form rules; npm test fails if the two copies differ
       db/                       pool, queries, schema.sql, seed.sql, migrations/
       middleware/adminAuth.js   password check, sessions, rate limiting

@@ -22,6 +22,7 @@
 .visibility-toggle strong { color: var(--ink); }
 
 .property-form__section {
+  min-width: 0; /* Browsers otherwise won't let a fieldset narrow below its contents. */
   border: none;
   border-top: 1px solid var(--line);
   padding: 20px 0 4px;

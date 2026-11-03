@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { fmtArea, fmtPrice, propertyLocation, propertyName, parsePhotoUrls } from "../../lib/api";
+import { fmtArea, fmtPrice, propertyLocation, propertyName, parsePhotoUrls, photoUrl } from "../../lib/api";
 import { HouseIllustration } from "../ui/HouseIllustration";
 import { StatusBadge } from "../ui/StatusBadge";
 import "./PropertyCard.css";
@@ -37,7 +37,7 @@ export function PropertyCard({ property: p, onView }) {
     <Link to={`/listings/${p.id}`} className="card" onClick={handleClick}>
       <div className="card__figure">
         {photos[0]
-          ? <img src={photos[0]} alt="" loading="lazy" decoding="async" width="800" height="600" />
+          ? <img src={photoUrl(photos[0], 800)} alt="" loading="lazy" decoding="async" width="800" height="600" />
           : <HouseIllustration style={p.style} decorative />}
         {p.status && <span className="card__status"><StatusBadge status={p.status} /></span>}
       </div>

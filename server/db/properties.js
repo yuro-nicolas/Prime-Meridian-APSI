@@ -101,6 +101,15 @@ export async function update(id, data) {
   return rows[0] || null;
 }
 
+// Whether any listing, public or private, still uses this photo link.
+export async function isPhotoInUse(url) {
+  const { rows } = await pool.query(
+    "SELECT 1 FROM properties WHERE position($1 in photo_urls) > 0 LIMIT 1",
+    [url]
+  );
+  return rows.length > 0;
+}
+
 export async function remove(id) {
   const { rows } = await pool.query(
     "DELETE FROM properties WHERE id = $1 RETURNING id",
