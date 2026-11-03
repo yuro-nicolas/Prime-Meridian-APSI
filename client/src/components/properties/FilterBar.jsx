@@ -11,6 +11,7 @@ import "./FilterBar.css";
 export function FilterBar({
   statusOptions,
   status, onStatusChange,
+  showCategory = true,
   category, onCategoryChange,
   minPrice, onMinPriceChange,
   maxPrice, onMaxPriceChange,
@@ -31,13 +32,15 @@ export function FilterBar({
           </select>
         </div>
 
-        <div className="field">
-          <label htmlFor="categoryFilter">Category</label>
-          <select id="categoryFilter" value={category} onChange={(e) => onCategoryChange(e.target.value)}>
-            <option value="all">All categories</option>
-            {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
-          </select>
-        </div>
+        {showCategory && (
+          <div className="field">
+            <label htmlFor="categoryFilter">Category</label>
+            <select id="categoryFilter" value={category} onChange={(e) => onCategoryChange(e.target.value)}>
+              <option value="all">All categories</option>
+              {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+          </div>
+        )}
 
         <div className="field field--price">
           <label htmlFor="minPrice">Price range (₱)</label>
@@ -87,9 +90,11 @@ export function FilterBar({
         </button>
       </div>
 
-      <div className="filter-bar__count">
-        {resultCount} {resultCount === 1 ? "property" : "properties"}
-      </div>
+      {resultCount !== undefined && (
+        <div className="filter-bar__count">
+          {resultCount} {resultCount === 1 ? "property" : "properties"}
+        </div>
+      )}
     </div>
   );
 }

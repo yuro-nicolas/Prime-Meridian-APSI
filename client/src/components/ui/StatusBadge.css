@@ -1,9 +1,10 @@
 .status-badge {
   display: inline-block;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  border-radius: 20px;
-  color: var(--surface);
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: var(--radius-pill);
+  color: var(--on-dark);
+  background: var(--status-for-sale);
 }
-.status-badge--sm { font-size: 0.72rem; padding: 3px 10px; }
-.status-badge--md { font-size: 0.78rem; padding: 4px 12px; }
+.status-badge--sm { font-size: 0.8125rem; padding: 4px 12px; }
+.status-badge--md { font-size: 0.875rem; padding: 6px 14px; }

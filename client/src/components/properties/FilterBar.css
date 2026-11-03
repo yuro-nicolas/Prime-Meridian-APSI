@@ -1,29 +1,31 @@
 .filter-bar {
-  margin-bottom: 32px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--space-3);
+  padding: var(--space-3);
+  background: var(--surface);
+  border-radius: var(--radius-m);
 }
 .filter-bar__grid {
   display: flex;
-  gap: 16px;
+  gap: var(--space-2);
   flex-wrap: wrap;
   align-items: flex-end;
 }
 .field { display: flex; flex-direction: column; gap: 6px; }
-.field label { font-size: 0.8rem; color: var(--ink-soft); font-weight: 600; }
+.field label { font-size: 0.875rem; color: var(--ink); font-weight: 600; }
 .field select, .field input {
+  min-height: 48px;
   border: 1px solid var(--line);
   border-radius: var(--radius-s);
-  padding: 10px 12px;
+  padding: 10px 14px;
   background: var(--surface);
-  min-width: 150px;
+  min-width: 170px;
 }
 .field--price .filter-bar__price-row {
   display: flex;
   align-items: center;
   gap: 6px;
 }
-.field--price input { min-width: 80px; width: 90px; }
+.field--price input { min-width: 90px; width: 110px; }
 .field--price span { color: var(--ink-soft); }
 
 .filter-bar__clear {
@@ -31,8 +33,12 @@
   align-self: flex-end;
 }
 
-.filter-bar__count { margin-top: 14px; color: var(--ink-soft); font-size: 0.9rem; }
+.filter-bar__count { margin-top: 14px; color: var(--ink-soft); font-size: 0.9375rem; }
 
 @media (max-width: 760px) {
-  .filter-bar__clear { margin-left: 0; }
+  .filter-bar { padding: 20px; }
+  .filter-bar__grid .field { flex: 1 1 100%; }
+  .field select { width: 100%; }
+  .field--price input { flex: 1; width: auto; min-width: 0; }
+  .filter-bar__clear { margin-left: 0; width: 100%; }
 }

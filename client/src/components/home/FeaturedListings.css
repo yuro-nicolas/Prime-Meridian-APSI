@@ -1,0 +1,14 @@
+.featured__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+.featured__all { flex-shrink: 0; }
+
+@media (max-width: 640px) {
+  .featured__all { width: 100%; }
+  .featured__head { margin-bottom: var(--space-4); }
+}
