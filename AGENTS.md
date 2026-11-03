@@ -26,8 +26,8 @@ Do not assume folder names or configurations without checking the actual project
 - Never force-push.
 - Never overwrite existing Git history.
 - Never merge Pull Requests or other changes into main. I always merge them myself.
-- Commit to development as you work, without asking first, and summarize the commits when you report the work.
-- Ask for my approval before any push, except pushing development to open a Pull Request.
+- Commit and push to development as you work, without asking first, and summarize the commits when you report the work. Production deploys only from main, so pushing development is just a backup.
+- Ask for my approval before pushing to any other branch. Never push to main.
 - Use Pull Requests when submitting changes to main.
 - Decide for yourself when to open a Pull Request. Open one only when a complete, tested piece of work is ready to go live, such as a finished feature, a fix, or a group of related changes.
 - Do not open a Pull Request for every commit. Small changes such as doc edits wait and go into the next Pull Request.
@@ -86,7 +86,7 @@ Do not assume folder names or configurations without checking the actual project
 
 Always explain the intended action and wait for my explicit approval before:
 
-- Pushing changes, except pushing development to open a Pull Request.
+- Pushing to any branch other than development. Never push to main.
 - Deploying to production.
 - Modifying production environment variables.
 - Executing production database migrations.
