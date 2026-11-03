@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useProperties } from "../hooks/useProperties";
 import { PropertyGallery } from "../components/properties/PropertyGallery";
 import { ListingDetailModal } from "../components/properties/ListingDetailModal";
-import { VideoHero } from "../components/home/VideoHero";
+import { Hero } from "../components/home/Hero";
 import { ServicesSection } from "../components/home/ServicesSection";
 import { IntroSection } from "../components/home/IntroSection";
 import { WorkWithUs } from "../components/home/WorkWithUs";
@@ -20,7 +20,7 @@ export function Home() {
 
   return (
     <>
-      <VideoHero />
+      <Hero />
 
       <section className="section listings-section">
         <div className="shell">
