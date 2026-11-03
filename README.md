@@ -133,7 +133,7 @@ The React client calls the Express API over HTTP using `fetch`. Express checks t
 
 ## Security
 
-Each row is answered Yes, No or N/A, with what I checked. Row 6 is a No because local development intentionally uses the production database, row 12 because the repository is now private, row 14 because of a limit of Neon's free plan, and row 26 until the Render setting in that row is changed. All four are explained in their rows.
+Each row is answered Yes, No or N/A, with what I checked. Row 6 is a No because local development intentionally uses the production database, row 12 because the repository is now private, and row 14 because of a limit of Neon's free plan. All three are explained in their rows.
 
 ### Secrets and credentials
 
@@ -184,7 +184,7 @@ Each row is answered Yes, No or N/A, with what I checked. Row 6 is a No because 
 | 23 | Input from the user is validated on the server, not only in the browser | Yes | `routes/inquiries.js` rejects a message without name, email or message, and rejects a `propertyId` that is not a real listing. `routes/properties.js` checks `status` and `category` against allowed lists, and the price filters must be numbers. Contact form fields must be text within length limits (5,000 characters for the message), and `POST /inquiries` is limited to 10 requests per IP every 15 minutes. |
 | 24 | User-supplied text is escaped when rendered, so it cannot inject markup or script | Yes | Everything is rendered through React JSX, which escapes text; searched `client/src` and there is no `dangerouslySetInnerHTML` or `innerHTML`. |
 | 25 | Error responses do not expose stack traces, file paths or connection details | Yes | The error handler in `server.js` logs the error on the server and returns only `{ error: "Something went wrong on the server" }`, and unknown routes return `{ error: "Not found" }`. `NODE_ENV=production` is set on Render. |
-| 26 | CORS is not a wildcard on routes that change data | No | `server.js` uses `cors({ origin: process.env.CORS_ORIGIN })`, but the live API returned `access-control-allow-origin: *` when checked on 2026-11-03. `CORS_ORIGIN` on Render still has to be set to only my Vercel URL. |
+| 26 | CORS is not a wildcard on routes that change data | Yes | `server.js` uses `cors({ origin: process.env.CORS_ORIGIN })`, and `CORS_ORIGIN` on Render is set to only my Vercel URL. When checked on 2026-11-03, the live API returned `access-control-allow-origin: https://prime-meridian-olive.vercel.app`, including for a request from another origin. |
 
 ### Repository and privacy
 
