@@ -3,6 +3,7 @@ import * as Inquiries from "../db/inquiries.js";
 import * as Properties from "../db/properties.js";
 import { requireAdmin } from "../middleware/adminAuth.js";
 import { rateLimit } from "../middleware/rateLimit.js";
+import { validateInquiry } from "../lib/inquiryValidation.js";
 
 export const inquiriesRouter = Router();
 
@@ -12,16 +13,10 @@ const inquiryLimit = rateLimit({
   message: "Too many messages sent. Please try again later.",
 });
 
-const MAX_LENGTHS = { name: 200, email: 254, phone: 20, interestedIn: 200, message: 5000 };
+const MAX_POSTGRES_INTEGER = 2147483647;
 
-function validateText(body) {
-  for (const [field, max] of Object.entries(MAX_LENGTHS)) {
-    const value = body[field];
-    if (value === undefined || value === null) continue;
-    if (typeof value !== "string") return `${field} must be text`;
-    if (value.length > max) return `${field} must be ${max} characters or fewer`;
-  }
-  return null;
+function isValidPropertyId(value) {
+  return Number.isInteger(value) && value > 0 && value <= MAX_POSTGRES_INTEGER;
 }
 
 // POST /inquiries  { propertyId, name, email, phone, interestedIn, message }
@@ -29,20 +24,16 @@ function validateText(body) {
 inquiriesRouter.post("/", inquiryLimit, async (req, res, next) => {
   try {
     const body = req.body ?? {};
-    const { propertyId, name, email, phone, interestedIn, message } = body;
-    if (!name || !email || !message) {
-      return res.status(400).json({ error: "name, email, and message are required" });
-    }
-    const textError = validateText(body);
-    if (textError) return res.status(400).json({ error: textError });
-    if (phone &&!/^(09|\+639)\d{9}$/.test(phone.trim())) {
-      return res.status(400).json({ error: "phone must be a mobile number like 09123456789 or +639123456789" });
-    }
-    if (propertyId) {
-      const property = await Properties.getById(propertyId);
+    const { errors, values } = validateInquiry(body);
+    const firstError = Object.values(errors)[0];
+    if (firstError) return res.status(400).json({ error: firstError, fields: errors });
+
+    const propertyId = body.propertyId ?? null;
+    if (propertyId !== null) {
+      const property = isValidPropertyId(propertyId) ? await Properties.getById(propertyId) : null;
       if (!property) return res.status(400).json({ error: "propertyId does not match a known property" });
     }
-    const created = await Inquiries.create({ propertyId, name, email, phone, interestedIn, message });
+    const created = await Inquiries.create({ propertyId, ...values });
     res.status(201).json(created);
   } catch (err) {
     next(err);
