@@ -65,12 +65,7 @@
   background: var(--surface);
   width: 100%;
 }
-.connect-modal__form textarea { resize: vertical; min-height: 130px; }
 .connect-modal__form .btn { width: 100%; justify-content: center; margin-top: 4px; }
-
-.connect-modal__done { text-align: center; padding: 20px 0; }
-.connect-modal__done h3 { margin-bottom: 8px; }
-.connect-modal__done p { color: var(--ink-soft); margin-bottom: 24px; }
 
 @keyframes connect-fade {
   from { opacity: 0; }

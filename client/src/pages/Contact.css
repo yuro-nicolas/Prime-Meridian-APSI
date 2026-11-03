@@ -48,14 +48,4 @@
 }
 .contact-photo__phone:hover { color: var(--brass); }
 
-.confirm {
-  background: var(--surface);
-  border: 1px solid var(--green-600);
-  border-left: 4px solid var(--green-600);
-  padding: 18px 20px;
-  border-radius: var(--radius-s);
-  margin-top: 20px;
-}
-.confirm--error { border-color: var(--brass-dark); border-left-color: var(--brass-dark); }
-
 @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
