@@ -6,6 +6,9 @@
   border-bottom: 1px solid var(--line);
 }
 
+/* Keeps the open mobile menu above the floating Let's Connect button. */
+.site-header:has(.hamburger-overlay.is-open) { z-index: 90; }
+
 .nav {
   display: flex;
   align-items: center;

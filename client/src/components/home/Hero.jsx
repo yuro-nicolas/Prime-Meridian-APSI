@@ -8,10 +8,10 @@ export function Hero() {
       <img
         className="hero__photo"
         src="/images/hero-neighborhood-1280.webp"
-        srcSet="/images/hero-neighborhood-800.webp 800w, /images/hero-neighborhood-1280.webp 1280w, /images/hero-neighborhood-1920.webp 1920w"
+        srcSet="/images/hero-neighborhood-800.webp 800w, /images/hero-neighborhood-1280.webp 1280w, /images/hero-neighborhood-1600.webp 1600w"
         sizes="100vw"
-        width="1920"
-        height="1080"
+        width="1600"
+        height="900"
         alt=""
         fetchPriority="high"
       />

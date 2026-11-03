@@ -52,6 +52,8 @@
   transition: opacity .25s ease;
 }
 
+.hamburger-overlay__nav,
+.hamburger-overlay__footer { width: 100%; }
 .hamburger-overlay__nav {
   display: flex;
   flex-direction: column;
