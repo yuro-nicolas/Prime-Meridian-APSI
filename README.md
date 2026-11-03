@@ -133,7 +133,7 @@ The React client calls the Express API over HTTP using `fetch`. Express checks t
 
 ## Security
 
-Each row is answered Yes, No or N/A, with what I checked. Row 6 is a No because local development intentionally uses the production database, row 14 because of a limit of Neon's free plan, and row 26 until the Render setting in that row is changed. All three are explained in their rows.
+Each row is answered Yes, No or N/A, with what I checked. Row 6 is a No because local development intentionally uses the production database, row 12 because the repository is now private, row 14 because of a limit of Neon's free plan, and row 26 until the Render setting in that row is changed. All four are explained in their rows.
 
 ### Secrets and credentials
 
@@ -155,7 +155,7 @@ Each row is answered Yes, No or N/A, with what I checked. Row 6 is a No because 
 | 9 | No workflow step echoes, dumps or debug-prints a secret, and I opened a recent run's log to confirm | N/A | No workflows (see row 7). |
 | 10 | Uploaded build artifacts contain no `.env`, key file or generated config | N/A | No workflows (see row 7). |
 | 11 | Third-party actions are pinned to a commit SHA, not a moveable tag | N/A | No workflows (see row 7). |
-| 12 | Secret scanning and push protection are enabled on the repository | Yes | Turned both on in Settings > Code security. They are free for public repositories. |
+| 12 | Secret scanning and push protection are enabled on the repository | No | The repository is now private, and these features were free only while it was public. |
 
 ### Database
 
