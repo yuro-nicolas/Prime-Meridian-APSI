@@ -25,10 +25,12 @@ Do not assume folder names or configurations without checking the actual project
 - Check the current branch and working tree before modifying files.
 - Never force-push.
 - Never overwrite existing Git history.
-- Never merge changes into main without my explicit approval.
-- Explain the changes before committing.
-- Ask for my approval before committing or pushing.
+- Never merge Pull Requests or other changes into main. I always merge them myself.
+- Commit and push to development as you work, without asking first, and summarize the commits when you report the work. Production deploys only from main, so pushing development is just a backup.
+- Ask for my approval before pushing to any other branch. Never push to main.
 - Use Pull Requests when submitting changes to main.
+- Decide for yourself when to open a Pull Request. Open one only when a complete, tested piece of work is ready to go live, such as a finished feature, a fix, or a group of related changes.
+- Do not open a Pull Request for every commit. Small changes such as doc edits wait and go into the next Pull Request.
 - Never delete branches or discard existing changes without permission.
 - Never add Co-Authored-By lines or any other Claude attribution to commits or PR descriptions.
 
@@ -84,8 +86,7 @@ Do not assume folder names or configurations without checking the actual project
 
 Always explain the intended action and wait for my explicit approval before:
 
-- Committing or pushing changes.
-- Merging Pull Requests.
+- Pushing to any branch other than development. Never push to main.
 - Deploying to production.
 - Modifying production environment variables.
 - Executing production database migrations.

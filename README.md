@@ -76,7 +76,7 @@ All request and response bodies are JSON. Admin routes need the header `Authoriz
 | POST | `/properties` | admin | create a listing |
 | PUT | `/properties/:id` | admin | update a listing |
 | DELETE | `/properties/:id` | admin | delete a listing |
-| POST | `/inquiries` | public | send a message: `{ name, email, message, phone?, interestedIn?, propertyId? }`. Limited to 10 requests per IP every 15 minutes |
+| POST | `/inquiries` | public | send a message: `{ name, email, message, phone?, interestedIn?, propertyId? }`. Invalid input returns 400 with `{ error, fields }`. Phone numbers are stored as `+639XXXXXXXXX`. Limited to 10 requests per IP every 15 minutes |
 | GET | `/inquiries` | admin | list all messages |
 | PATCH | `/inquiries/:id` | admin | mark read or unread: `{ isRead }` |
 | DELETE | `/inquiries/:id` | admin | delete one message |
@@ -106,12 +106,14 @@ There is no GitHub Actions workflow: Vercel and Render deploy straight from the 
         components/             layout, home sections, property cards and forms, UI
         hooks/                  data fetching and scroll/route helpers
         lib/api.js              every call to the API goes through here
+        lib/inquiryValidation.js  messaging form rules, identical to the copy in server/lib
         styles/                 design tokens and base styles
       .env.example              placeholder values only
       vercel.json
     server/                     Express API
       server.js                 app setup, CORS, routes, error handler
       routes/                   properties, inquiries, admin login
+      lib/inquiryValidation.js  messaging form rules; npm test fails if the two copies differ
       db/                       pool, queries, schema.sql, seed.sql, migrations/
       middleware/adminAuth.js   password check, sessions, rate limiting
       scripts/                  generate-password-hash.js
@@ -175,7 +177,7 @@ Each row is answered Yes, No or N/A, with what I checked. Row 6 is a No because 
 
 | # | Check | Yes / No / N/A | Evidence |
 | --- | --- | --- | --- |
-| 23 | Input from the user is validated on the server, not only in the browser | Yes | `routes/inquiries.js` rejects a message without name, email or message, and rejects a `propertyId` that is not a real listing. `routes/properties.js` checks `status` and `category` against allowed lists, and the price filters must be numbers. Contact form fields must be text within length limits (5,000 characters for the message), and `POST /inquiries` is limited to 10 requests per IP every 15 minutes. |
+| 23 | Input from the user is validated on the server, not only in the browser | Yes | `routes/inquiries.js` applies the same rules as the browser forms (`lib/inquiryValidation.js`): name, email and message are required, the email must be properly formatted, and a phone number must be a Philippine mobile number. It also rejects a `propertyId` that is not a real listing. `routes/properties.js` checks `status` and `category` against allowed lists, and the price filters must be numbers. Messaging form fields must be text within length limits (5,000 characters for the message), and `POST /inquiries` is limited to 10 requests per IP every 15 minutes. |
 | 24 | User-supplied text is escaped when rendered, so it cannot inject markup or script | Yes | Everything is rendered through React JSX, which escapes text; searched `client/src` and there is no `dangerouslySetInnerHTML` or `innerHTML`. |
 | 25 | Error responses do not expose stack traces, file paths or connection details | Yes | The error handler in `server.js` logs the error on the server and returns only `{ error: "Something went wrong on the server" }`, and unknown routes return `{ error: "Not found" }`. `NODE_ENV=production` is set on Render. |
 | 26 | CORS is not a wildcard on routes that change data | Yes | `server.js` uses `cors({ origin: process.env.CORS_ORIGIN })`, and `CORS_ORIGIN` on Render is set to only my Vercel URL. When checked on 2026-11-03, the live API returned `access-control-allow-origin: https://prime-meridian-olive.vercel.app`, including for a request from another origin. |

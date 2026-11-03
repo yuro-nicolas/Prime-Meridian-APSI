@@ -1,0 +1,85 @@
+.inquiry-form__hint {
+  margin-bottom: 18px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.inquiry-form__required { color: var(--brass-dark); font-weight: 700; }
+.inquiry-form__optional { color: var(--ink-soft); font-weight: 400; }
+
+.inquiry-form__error {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--brass-dark);
+}
+.inquiry-form [aria-invalid="true"] {
+  border-color: var(--brass-dark);
+  box-shadow: inset 0 0 0 1px var(--brass-dark);
+}
+
+/* Grows with its text (see fitToContent), so no corner resize handle. */
+.inquiry-form .inquiry-form__message {
+  display: block;
+  resize: none;
+  overflow-y: hidden;
+  max-height: min(22rem, 50vh);
+  line-height: 1.5;
+}
+.inquiry-form__message-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.inquiry-form__counter {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.inquiry-form__counter.is-over { color: var(--brass-dark); font-weight: 600; }
+
+.inquiry-form__send { justify-content: center; }
+.inquiry-form__spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: inquiry-spin .8s linear infinite;
+}
+
+.inquiry-form__privacy {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.inquiry-form__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.confirm {
+  background: var(--surface);
+  border: 1px solid var(--green-600);
+  border-left: 4px solid var(--green-600);
+  padding: 18px 20px;
+  border-radius: var(--radius-s);
+  margin-top: 20px;
+}
+.confirm--error { border-color: var(--brass-dark); border-left-color: var(--brass-dark); }
+
+@keyframes inquiry-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inquiry-form__spinner { animation: none; }
+}
