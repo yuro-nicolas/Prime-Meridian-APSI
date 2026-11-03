@@ -54,8 +54,6 @@ React 19, React Router and Vite on the front end; Express 5 and PostgreSQL (`pg`
 
 Sign in at `http://localhost:5173/admin` with `ADMIN_USERNAME` and the password you hashed.
 
-**Upgrading an older database:** if your tables were created from an earlier version of `schema.sql`, run the files in `server/db/migrations/` in order (001 to 005) instead of re-running the schema. Each one is safe to run more than once.
-
 ## Environment variables
 
 None of these are committed. Copy each `.env.example` to `.env` and fill it in locally; on a host, set them in the dashboard.
@@ -65,7 +63,7 @@ None of these are committed. Copy each `.env.example` to `.env` and fill it in l
 | `DATABASE_URL` | server | PostgreSQL connection string. Contains a password |
 | `ADMIN_USERNAME` | server | the admin login name |
 | `ADMIN_PASSWORD_HASH` | server | `salt:hash` from `scripts/generate-password-hash.js`. Never the plain password |
-| `CORS_ORIGIN` | server | the only site allowed to call the API: `http://localhost:5173` locally, the Vercel URL when deployed. Required; there is no wildcard fallback |
+| `CORS_ORIGIN` | server | the only site allowed to call the API: `http://localhost:5173` locally, the Vercel URL when deployed. Always set it: if it is missing, the API allows every site |
 | `NODE_ENV` | server | `development` locally, `production` on Render |
 | `PORT` | server | port for the API. Local only; Render sets it itself |
 | `VITE_API_BASE` | client | URL of the API, no trailing slash. Built into the JavaScript, so never put a secret here |
@@ -84,7 +82,7 @@ All request and response bodies are JSON. Admin routes need the header `Authoriz
 | POST | `/properties` | admin | create a listing |
 | PUT | `/properties/:id` | admin | update a listing |
 | DELETE | `/properties/:id` | admin | delete a listing |
-| POST | `/inquiries` | public | send a message: `{ name, email, message, phone?, interestedIn?, propertyId? }` |
+| POST | `/inquiries` | public | send a message: `{ name, email, message, phone?, interestedIn?, propertyId? }`. Limited to 10 requests per IP every 15 minutes |
 | GET | `/inquiries` | admin | list all messages |
 | PATCH | `/inquiries/:id` | admin | mark read or unread: `{ isRead }` |
 | DELETE | `/inquiries/:id` | admin | delete one message |
@@ -135,7 +133,7 @@ The React client calls the Express API over HTTP using `fetch`. Express checks t
 
 ## Security
 
-Each row is answered Yes, No or N/A, with what I checked. The one No (row 14) is a limit of Neon's free plan and is explained in its row.
+Each row is answered Yes, No or N/A, with what I checked. Row 14 is a No because of a limit of Neon's free plan, and row 26 is a No until the Render setting in that row is changed. Both are explained in their rows.
 
 ### Secrets and credentials
 
@@ -183,10 +181,10 @@ Each row is answered Yes, No or N/A, with what I checked. The one No (row 14) is
 
 | # | Check | Yes / No / N/A | Evidence |
 | --- | --- | --- | --- |
-| 23 | Input from the user is validated on the server, not only in the browser | Yes | `routes/inquiries.js` rejects a message without name, email or message, and rejects a `propertyId` that is not a real listing. `routes/properties.js` checks `status` and `category` against allowed lists, and the price filters must be numbers. Text fields do not have length limits yet. |
+| 23 | Input from the user is validated on the server, not only in the browser | Yes | `routes/inquiries.js` rejects a message without name, email or message, and rejects a `propertyId` that is not a real listing. `routes/properties.js` checks `status` and `category` against allowed lists, and the price filters must be numbers. Contact form fields must be text within length limits (5,000 characters for the message), and `POST /inquiries` is limited to 10 requests per IP every 15 minutes. |
 | 24 | User-supplied text is escaped when rendered, so it cannot inject markup or script | Yes | Everything is rendered through React JSX, which escapes text; searched `client/src` and there is no `dangerouslySetInnerHTML` or `innerHTML`. |
 | 25 | Error responses do not expose stack traces, file paths or connection details | Yes | The error handler in `server.js` logs the error on the server and returns only `{ error: "Something went wrong on the server" }`, and unknown routes return `{ error: "Not found" }`. `NODE_ENV=production` is set on Render. |
-| 26 | CORS is not a wildcard on routes that change data | Yes | `server.js` uses `cors({ origin: process.env.CORS_ORIGIN })`, and `CORS_ORIGIN` on Render is set to only my Vercel URL. |
+| 26 | CORS is not a wildcard on routes that change data | No | `server.js` uses `cors({ origin: process.env.CORS_ORIGIN })`, but the live API returned `access-control-allow-origin: *` when checked on 2026-11-03. `CORS_ORIGIN` on Render still has to be set to only my Vercel URL. |
 
 ### Repository and privacy
 

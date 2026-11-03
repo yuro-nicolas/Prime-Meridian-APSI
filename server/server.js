@@ -16,6 +16,19 @@ const PORT = process.env.PORT || 3000;
 // since every request would appear to come from the same "IP".
 app.set("trust proxy", 1);
 
+// This API only ever returns JSON, so these headers can be strict.
+app.disable("x-powered-by");
+app.use((req, res, next) => {
+  res.set({
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+    "Strict-Transport-Security": "max-age=15552000",
+  });
+  next();
+});
+
 // Allow the frontend's origin to call this API. In dev, CORS_ORIGIN
 // defaults to "*" so you can open the HTML file directly; set it to
 // your real frontend URL before deploying.
