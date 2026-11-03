@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { ConnectModal } from "./ConnectModal";
 import { useNearFooter } from "../../hooks/useNearFooter";
 import "./FloatingConnect.css";
@@ -12,6 +13,10 @@ import "./FloatingConnect.css";
 export function FloatingConnect() {
   const [open, setOpen] = useState(false);
   const nearFooter = useNearFooter();
+  const { pathname } = useLocation();
+
+  // The Contact page already has the full form.
+  if (pathname === "/contact") return null;
 
   return (
     <>

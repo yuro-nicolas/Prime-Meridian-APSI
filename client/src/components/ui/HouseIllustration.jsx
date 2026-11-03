@@ -6,7 +6,7 @@
 ---------------------------------------------------------- */
 const wall = "var(--sage-150)";
 const roof = "var(--green-700)";
-const trim = "var(--brass)";
+const trim = "var(--house-trim)";
 const line = "var(--green-900)";
 
 function Windows({ xs, y, w, h }) {
@@ -81,11 +81,14 @@ const BODIES = {
   ),
 };
 
-export function HouseIllustration({ style }) {
-  const body = BODIES[style] || BODIES.cottage;
+export function HouseIllustration({ style, decorative = false }) {
+  const name = BODIES[style] ? style : "cottage";
+  const label = decorative
+    ? { "aria-hidden": true }
+    : { role: "img", "aria-label": `Illustration of a ${name} style house` };
   return (
-    <svg viewBox="0 0 240 150" role="img" aria-label={`Illustration of a ${style} style house`}>
-      {body}
+    <svg viewBox="0 0 240 150" {...label}>
+      {BODIES[name]}
     </svg>
   );
 }

@@ -1,38 +1,44 @@
 import { useState } from "react";
-import { fmtPrice, propertyName, parsePhotoUrls, parseFeatures } from "../../lib/api";
-import { HouseIllustration } from "../ui/HouseIllustration";
+import { fmtArea, fmtPrice, propertyLocation, propertyName, parsePhotoUrls, parseFeatures } from "../../lib/api";
+import { PHONE, PHONE_HREF } from "../../lib/contact";
+import { Content } from "../ui/Content";
 import { StatusBadge } from "../ui/StatusBadge";
 import { ConnectModal } from "../connect/ConnectModal";
+import { HouseIllustration } from "../ui/HouseIllustration";
 import "./ListingDetailBody.css";
 
 /**
- * The actual property detail content — photos, facts, description,
- * links, and a "Contact about this property" button. Shared between
- * the standalone /listings/:id page (for direct links/bookmarks) and
- * ListingDetailModal (the popup opened from a card click).
+ * The property page's content: photos, price, key details, description,
+ * links, and a contact card that stays in view on desktop. Details a
+ * listing doesn't have are left out rather than shown empty.
  */
 export function ListingDetailBody({ property: p }) {
   const photos = parsePhotoUrls(p.photo_urls);
   const features = parseFeatures(p.other_features);
   const [activePhoto, setActivePhoto] = useState(0);
   const [showContact, setShowContact] = useState(false);
-  const price = fmtPrice(p.price);
-  const location = [p.address, p.city].filter(Boolean).join(", ");
+  const price = fmtPrice(p.price) || "Price on request";
+  const name = propertyName(p);
+  const location = propertyLocation(p);
 
   const facts = [
-    p.lot_area_sqm ? { label: "Lot area", value: `${p.lot_area_sqm} sqm` } : null,
-    p.floor_area_sqm ? { label: "Floor area", value: `${p.floor_area_sqm} sqm` } : null,
     p.beds ? { label: "Bedrooms", value: p.beds } : null,
-    p.baths ? { label: "Bathrooms (T&B)", value: p.baths } : null,
+    p.baths ? { label: "Bathrooms", value: p.baths } : null,
+    fmtArea(p.floor_area_sqm) ? { label: "Floor area", value: fmtArea(p.floor_area_sqm) } : null,
+    fmtArea(p.lot_area_sqm) ? { label: "Lot area", value: fmtArea(p.lot_area_sqm) } : null,
+    p.property_type ? { label: "Type", value: p.property_type } : null,
+    p.category ? { label: "Category", value: p.category } : null,
+    p.property_code ? { label: "Reference", value: p.property_code } : null,
   ].filter(Boolean);
 
   return (
-    <div className="detail__grid">
-      <div>
+    <article className="detail">
+      <div className="detail__gallery">
         <div className="detail__figure">
           {photos.length > 0
-            ? <img src={photos[activePhoto]} alt="" />
-            : <HouseIllustration style={p.style || "cottage"} />}
+            ? <img src={photos[activePhoto]} alt={`${name}, photo ${activePhoto + 1} of ${photos.length}`} width="1280" height="720" />
+            : <HouseIllustration style={p.style} />}
+          {p.status && <span className="detail__status"><StatusBadge status={p.status} /></span>}
           {photos.length > 1 && (
             <>
               <button
@@ -59,73 +65,95 @@ export function ListingDetailBody({ property: p }) {
             {photos.map((url, i) => (
               <button
                 key={url}
+                type="button"
                 className={`detail__thumb ${i === activePhoto ? "is-active" : ""}`}
                 onClick={() => setActivePhoto(i)}
-                aria-label={`Photo ${i + 1}`}
+                aria-label={`Show photo ${i + 1}`}
+                aria-current={i === activePhoto}
               >
-                <img src={url} alt="" />
+                <img src={url} alt="" loading="lazy" decoding="async" />
               </button>
             ))}
           </div>
         )}
       </div>
 
-      <div>
-        {p.property_type && <div className="detail__type">{p.property_type}</div>}
-        {p.status && <StatusBadge status={p.status} />}
-        {price && <div className="detail__price">{price}</div>}
-        <div className="detail__addr">{propertyName(p)}</div>
-        {location && <div className="detail__location">{location}</div>}
+      <header className="detail__head">
+        <div>
+          <h1 className="detail__name">{name}</h1>
+          {location && <p className="detail__location">{location}</p>}
+        </div>
+        <div className="detail__price">{price}</div>
+      </header>
 
-        {facts.length > 0 && (
-          <div className="facts">
-            {facts.map((f) => (
-              <div key={f.label}>
-                <div className="facts__num">{f.value}</div>
-                <div className="facts__label">{f.label}</div>
-              </div>
-            ))}
-          </div>
-        )}
+      {facts.length > 0 && (
+        <dl className="facts">
+          {facts.map((f) => (
+            <div className="facts__item" key={f.label}>
+              <dt className="facts__label">{f.label}</dt>
+              <dd className="facts__value">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
 
-        {features.length > 0 && (
-          <div className="detail__features">
-            {features.map((f) => <span key={f} className="detail__feature-tag">{f}</span>)}
-          </div>
-        )}
-
-        {p.description && <p className="detail__desc">{p.description}</p>}
-        {p.other_info && (
-          <div className="detail__other-info">
-            <strong>Good to know:</strong> {p.other_info}
-          </div>
-        )}
-
-        <div className="detail__links">
-          {p.map_url && (
-            <a href={p.map_url} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
-              View on Google Maps
-            </a>
+      <div className="detail__columns">
+        <div className="detail__main">
+          {p.description && (
+            <section>
+              <h2 className="detail__heading">About this property</h2>
+              <p className="detail__desc">{p.description}</p>
+            </section>
           )}
-          {p.video_url && (
-            <a href={p.video_url} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
-              Watch video
-            </a>
+          {features.length > 0 && (
+            <section>
+              <h2 className="detail__heading">Features</h2>
+              <ul className="detail__features">
+                {features.map((f) => <li key={f} className="detail__feature-tag">{f}</li>)}
+              </ul>
+            </section>
+          )}
+          {p.other_info && (
+            <section>
+              <h2 className="detail__heading">Good to know</h2>
+              <p className="detail__desc">{p.other_info}</p>
+            </section>
+          )}
+          {(p.map_url || p.video_url) && (
+            <div className="detail__links">
+              {p.map_url && (
+                <a href={p.map_url} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+                  View on Google Maps
+                </a>
+              )}
+              {p.video_url && (
+                <a href={p.video_url} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+                  Watch video
+                </a>
+              )}
+            </div>
           )}
         </div>
 
-        <button type="button" className="btn btn--primary" onClick={() => setShowContact(true)}>
-          Contact about this property
-        </button>
+        <aside className="detail__contact" aria-label="Contact about this property">
+          <h2 className="detail__contact-title">Interested in this property?</h2>
+          <p className="detail__contact-price">{price}</p>
+          <button type="button" className="btn btn--primary detail__contact-btn" onClick={() => setShowContact(true)}>
+            Contact about this property
+          </button>
+          <p className="detail__contact-phone">
+            Or call {PHONE_HREF ? <a href={PHONE_HREF}>{PHONE}</a> : <Content value={PHONE} />}
+          </p>
+        </aside>
       </div>
 
       {showContact && (
         <ConnectModal
           onClose={() => setShowContact(false)}
-          propertyContext={{ id: p.id, label: propertyName(p) }}
+          propertyContext={{ id: p.id, label: name }}
           size="compact"
         />
       )}
-    </div>
+    </article>
   );
 }

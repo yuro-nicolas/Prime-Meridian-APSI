@@ -1,14 +1,19 @@
-.privacy { max-width: 720px; }
-.privacy h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
-.privacy h3 { margin-top: var(--space-4); font-size: 1.25rem; }
+.privacy {
+  max-width: 800px;
+  padding: clamp(24px, 5vw, 64px);
+  background: var(--surface);
+  border-radius: var(--radius-l);
+}
+.privacy h3 { margin-top: var(--space-4); font-size: 1.375rem; }
 .privacy p, .privacy ul { margin-top: 12px; color: var(--ink-soft); }
 .privacy ul { padding-left: 22px; }
 .privacy li + li { margin-top: 4px; }
-.privacy__updated { font-size: 0.9rem; }
+.privacy__updated { font-size: 0.9375rem; }
 .privacy__todo {
   padding: 1px 5px;
-  border-radius: var(--radius-s);
+  border-radius: 6px;
   background: #FFE9A8;
   color: var(--ink);
   font-weight: 600;
 }
+@media (max-width: 860px) { .privacy { margin: 0 var(--space-2); } }

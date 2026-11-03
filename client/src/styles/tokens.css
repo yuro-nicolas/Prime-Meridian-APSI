@@ -1,39 +1,55 @@
 /* ---------------------------------------------------------
    Design tokens — the single source of truth for color, type,
    and spacing. Every component reads from these instead of
-   hardcoding values. See project/03-design-system for the
-   token sheet these values come from.
+   hardcoding values.
 ---------------------------------------------------------- */
 :root {
   /* Color */
+  --bg: #F5F7F3;
+  --surface: #FFFFFF;
   --ink: #17251D;
   --ink-soft: #48584E;
-  --green-900: #12241C;
-  --green-700: #1E4B3D;
-  --green-600: #2B5E4C;
+  --accent: #2B5E4C;
+  --accent-dark: #1E4B3D;
+  --tint: #E9EFE6;
+  --line: #D8DED2;
+  --dark: #12241C;
+  --on-dark: #FFFFFF;
+  --on-dark-soft: #DCE5D9;
+  --danger: #A32A2A;
+
+  --status-for-sale: #2B5E4C;
+  --status-pending: #8A5A12;
+  --status-sold: #56625A;
+
+  /* Older names, still used by the admin pages. They point at the
+     palette above so those pages match without a layout rewrite. */
+  --green-900: var(--dark);
+  --green-700: var(--accent-dark);
+  --green-600: var(--accent);
   --green-500: #3E7360;
   --sage-300: #A7BEA9;
   --sage-150: #DCE5D9;
-  --sage-100: #E9EFE6;
-  --bg: #FFFFFF;
-  --surface: #FFFFFF;
-  --brass: #A9814C;
-  --brass-dark: #8A6A3C;
-  --line: #D8DED2;
-  --status-for-sale: #2B5E4C;
-  --status-pending: #A9814C;
-  --status-sold: #6E7A70;
+  --sage-100: var(--tint);
+  --brass: var(--accent);
+  --brass-dark: var(--accent-dark);
+
+  /* The door color on the house figures, kept from the original site. */
+  --house-trim: #A9814C;
 
   /* Radius */
-  --radius-s: 3px;
-  --radius-m: 6px;
+  --radius-s: 12px;
+  --radius-m: 20px;
+  --radius-l: 32px;
+  --radius-pill: 999px;
 
   /* Type */
-  --font-display: 'Fraunces', serif;
-  --font-body: 'Public Sans', sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
 
   /* Layout */
-  --shell: 1120px;
+  --shell: 1240px;
+  --section-gap: 112px;
 
   /* Spacing (8px base unit) */
   --space-1: 8px;
@@ -41,4 +57,16 @@
   --space-3: 24px;
   --space-4: 32px;
   --space-5: 48px;
+  --space-6: 64px;
+
+  /* Elevation */
+  --shadow-card: 0 18px 40px -28px rgba(18, 36, 28, 0.35);
+  --shadow-lift: 0 28px 56px -28px rgba(18, 36, 28, 0.5);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --radius-l: 20px;
+    --section-gap: 64px;
+  }
 }

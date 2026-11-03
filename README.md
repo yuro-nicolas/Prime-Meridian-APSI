@@ -106,6 +106,7 @@ There is no GitHub Actions workflow: Vercel and Render deploy straight from the 
         components/             layout, home sections, property cards and forms, UI
         hooks/                  data fetching and scroll/route helpers
         lib/api.js              every call to the API goes through here
+        lib/siteContent.js      business facts; anything marked [FILL IN: ...] shows highlighted on the site
         lib/inquiryValidation.js  messaging form rules, identical to the copy in server/lib
         styles/                 design tokens and base styles
       .env.example              placeholder values only
@@ -189,7 +190,7 @@ Each row is answered Yes, No or N/A, with what I checked. Row 6 is a No because 
 | 27 | No student number, personal email, phone number or home address in the repository or in commit messages | Yes | The files and commit messages are clean (searched with `git grep` and `git log -p`), and the README credits only my GitHub profile. I found my personal email as the author email on 13 commits, rewrote them to my GitHub noreply address with `git filter-repo`, and force-pushed. A fresh clone's `git log --format=%ae` now shows only `…@users.noreply.github.com` on all 45 commits. |
 | 28 | No classmate's personal data in the repository | Yes | Searched the files and history: no classmates' names, emails, numbers or photos. The sample data is invented (row 16), and inquiries are stored only in the database, never in the repository. |
 | 29 | Dependencies come from official registries, and node_modules is gitignored | Yes | All 156 `resolved` URLs in both `package-lock.json` files point to `registry.npmjs.org`; `node_modules/` is `.gitignore` line 7. `npm audit` reports 0 vulnerabilities in both `client` and `server`. |
-| 30 | Images, fonts and other assets are mine, licensed, or credited | Yes | The house illustration and icons are SVGs I made with AI help, recorded in `AI-USAGE.md`. The fonts Fraunces and Public Sans come from Google Fonts under the Open Font License. The background photos will be placed in `client/public/images/`. |
+| 30 | Images, fonts and other assets are mine, licensed, or credited | Yes | The house illustration and icons are SVGs I made with AI help, recorded in `AI-USAGE.md`. The fonts Plus Jakarta Sans and Inter are self-hosted under the SIL Open Font License, with the licenses in `client/public/fonts/`. The photos are in `client/public/images/`. |
 | 31 | Repository visibility is deliberate, and I checked it after my last push | Yes | The repository is public on purpose, because the course requires a public repository. I checked Settings > General after my last push; it shows Public. |
 
 ### Anything I found and fixed

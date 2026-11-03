@@ -51,6 +51,7 @@
 
 .admin-card__figure {
   display: block;
+  padding: 0;
   width: 100%;
   aspect-ratio: 16 / 9;
   background: var(--sage-100);
@@ -116,7 +117,7 @@
 }
 .admin-card__actions .btn--sm {
   padding: 5px 10px;
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   border-radius: var(--radius-s);
 }
 .admin-card__delete:hover { background: #FBEAEA; color: #A33; border-color: #E3A; }

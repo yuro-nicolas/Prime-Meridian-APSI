@@ -1,98 +1,102 @@
 .card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-m);
-  overflow: hidden;
-  text-decoration: none;
-  color: inherit;
   display: flex;
   flex-direction: column;
   height: 100%;
-  box-shadow: 0 12px 32px -22px rgba(18, 36, 28, 0.2);
-  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
-  cursor: pointer;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
 .card:hover {
-  border-color: var(--green-600);
-  transform: translateY(-3px);
-  box-shadow: 0 18px 40px -18px rgba(18, 36, 28, 0.3);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
 }
-.card:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 
-/* Smaller than before, so the body below has more room for details
-   without the whole card growing. */
 .card__figure {
-  background: var(--sage-100);
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
+  position: relative;
   flex-shrink: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--tint);
 }
-.card__figure svg { padding: 14px; box-sizing: border-box; }
-.card__figure img,
-.card__figure svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+.card__figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+.card__figure svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 14px;
+  box-sizing: border-box;
+}
+.card:hover .card__figure img { transform: scale(1.05); }
+.card__status { position: absolute; top: 14px; left: 14px; }
 
 .card__body {
-  padding: 16px 18px 14px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
   flex: 1;
-  min-height: 0;
+  gap: 4px;
+  padding: 20px 22px 22px;
 }
-.card__price { font-family: var(--font-display); font-size: 1.2rem; color: var(--green-900); }
-
-/* Every text field below truncates to one line instead of wrapping —
-   this is what keeps every card the same height regardless of how
-   long an address or city name happens to be. */
-.card__addr {
+.card__price {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   color: var(--ink);
+}
+.card__name {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
   font-weight: 600;
-  font-size: 0.95rem;
-  white-space: nowrap;
+  letter-spacing: normal;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
-.card__city {
-  color: var(--ink-soft);
-  font-size: 0.84rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.card__meta {
+.card__location { color: var(--ink-soft); font-size: 0.9375rem; }
+.card__facts {
   display: flex;
-  gap: 12px;
-  color: var(--ink-soft);
-  font-size: 0.82rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: auto 0 0;
+  padding: 14px 0 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  color: var(--ink);
 }
-
-.card__foot {
+.card__location + .card__facts, .card__name + .card__facts {
   margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: flex-end;
 }
-.card__view-details {
-  background: none;
-  border: none;
-  padding: 4px 0;
-  color: var(--green-700);
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color .15s ease;
+.card__facts::before {
+  content: "";
+  flex-basis: 100%;
+  height: 1px;
+  margin-bottom: 10px;
+  background: var(--line);
 }
-.card__view-details:hover { color: var(--green-900); }
+.card__type { color: var(--accent-dark); font-weight: 600; }
 
 .listing-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: var(--space-4) 28px;
   align-items: stretch;
 }
-@media (max-width: 980px) { .listing-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1000px) { .listing-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); } }
 @media (max-width: 640px) { .listing-grid { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover { transform: none; }
+  .card:hover .card__figure img { transform: none; }
+}

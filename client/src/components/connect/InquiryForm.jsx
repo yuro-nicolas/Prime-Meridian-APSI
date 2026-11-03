@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../../lib/api";
 import { PHONE } from "../../lib/contact";
+import { isPlaceholder } from "../../lib/siteContent";
 import { MAX_LENGTHS, validateInquiry } from "../../lib/inquiryValidation";
 import "./InquiryForm.css";
 
@@ -12,6 +13,7 @@ const COUNTER_STARTS_AT = 4500;
 function failureMessage(err) {
   if (err.status === 429) return "You've sent too many messages. Please try again later.";
   if (!err.status) return "We couldn't reach our server. Please check your connection and try again.";
+  if (isPlaceholder(PHONE)) return "Something went wrong on our end. Please try again.";
   return `Something went wrong on our end. Please try again, or call us at ${PHONE}.`;
 }
 
@@ -237,7 +239,7 @@ export function InquiryForm({
       <div role="status" ref={confirmationRef}>
         {sentTo !== null && (
           <div className="confirm">
-            <strong>Message sent.</strong> Thanks, {sentTo}. We typically reply within one business day.
+            <strong>Message sent.</strong> Thanks, {sentTo}. We'll reply as soon as we can.
           </div>
         )}
       </div>

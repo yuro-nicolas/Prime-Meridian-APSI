@@ -88,9 +88,11 @@ export const api = {
 export const STATUS_CLASS = {
   "For Sale": "status--for-sale",
   "For Rent": "status--for-sale",
+  "For Lease": "status--for-sale",
   "Pending": "status--pending",
   "Sold": "status--sold",
   "Rented": "status--sold",
+  "Leased": "status--sold",
 };
 
 // Prices are in Philippine pesos — Intl.NumberFormat handles the ₱
@@ -103,6 +105,13 @@ export function fmtPrice(n) {
     currency: "PHP",
     maximumFractionDigits: 0,
   }).format(Number(n));
+}
+
+// Formats an area such as 1250 as "1,250 sqm". Null if there's no area.
+export function fmtArea(n) {
+  const value = Number(n);
+  if (!value) return null;
+  return `${value.toLocaleString("en-PH")} sqm`;
 }
 
 // Splits the newline-separated photo_urls field into a clean array.
@@ -120,6 +129,11 @@ export function parseFeatures(raw) {
 // The display name for a property, in priority order: a real title,
 // then the broker's own property code, then the address, then a
 // last-resort fallback so a card never renders with no heading at all.
+export function propertyLocation(p) {
+  const address = p.address === propertyName(p) ? null : p.address;
+  return [address, p.city].filter(Boolean).join(", ");
+}
+
 export function propertyName(p) {
   return p.title || (p.property_code ? `Property ${p.property_code}` : null) || p.address || "Untitled listing";
 }
