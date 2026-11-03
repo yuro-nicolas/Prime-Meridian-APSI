@@ -1,17 +1,23 @@
 import { Hero } from "../components/home/Hero";
 import { FeaturedListings } from "../components/home/FeaturedListings";
-import { ServicesSection } from "../components/home/ServicesSection";
-import { IntroSection } from "../components/home/IntroSection";
-import { WorkWithUs } from "../components/home/WorkWithUs";
+import { Stats } from "../components/home/Stats";
+import { Services } from "../components/home/Services";
+import { WhyChooseUs } from "../components/home/WhyChooseUs";
+import { Process } from "../components/home/Process";
+import { BrokerTeaser } from "../components/home/BrokerTeaser";
+import { ContactCta } from "../components/home/ContactCta";
 
 export function Home() {
   return (
     <>
       <Hero />
       <FeaturedListings />
-      <ServicesSection />
-      <IntroSection />
-      <WorkWithUs />
+      <Stats />
+      <Services />
+      <WhyChooseUs />
+      <Process />
+      <BrokerTeaser />
+      <ContactCta />
     </>
   );
 }

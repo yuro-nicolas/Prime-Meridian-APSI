@@ -11,4 +11,6 @@
 @media (max-width: 640px) {
   .featured__all { width: 100%; }
   .featured__head { margin-bottom: var(--space-4); }
+  /* Keeps the phone page a sensible length; the button leads to the rest. */
+  .featured .card-slot:nth-child(n + 4) { display: none; }
 }

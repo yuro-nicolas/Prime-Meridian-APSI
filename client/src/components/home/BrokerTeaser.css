@@ -1,0 +1,18 @@
+.broker-teaser {
+  display: grid;
+  grid-template-columns: minmax(240px, 380px) 1fr;
+  gap: var(--space-6);
+  align-items: center;
+  padding: clamp(24px, 5vw, 64px);
+  background: var(--surface);
+  border-radius: var(--radius-l);
+}
+.broker-teaser .fill-in { font-size: 1rem; font-family: var(--font-body); letter-spacing: normal; }
+.broker-teaser__title { margin-top: var(--space-1); font-size: 1.125rem; font-weight: 600; color: var(--accent-dark); }
+.broker-teaser__bio { max-width: 60ch; margin: var(--space-3) 0 var(--space-4); color: var(--ink-soft); }
+
+@media (max-width: 760px) {
+  .broker-teaser { grid-template-columns: 1fr; gap: var(--space-3); }
+  .broker-teaser .broker-portrait { aspect-ratio: 4 / 3; }
+  .broker-teaser .btn { width: 100%; }
+}

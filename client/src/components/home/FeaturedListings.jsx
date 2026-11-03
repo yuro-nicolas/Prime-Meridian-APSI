@@ -31,7 +31,9 @@ export function FeaturedListings() {
         )}
         {status === "ready" && active.length > 0 && (
           <div className="listing-grid">
-            {active.slice(0, SHOWN).map((p) => <PropertyCard key={p.id} property={p} />)}
+            {active.slice(0, SHOWN).map((p) => (
+              <div className="card-slot" key={p.id}><PropertyCard property={p} /></div>
+            ))}
           </div>
         )}
       </div>
