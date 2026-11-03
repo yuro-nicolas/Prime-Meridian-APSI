@@ -2,18 +2,40 @@ import { Router } from "express";
 import * as Inquiries from "../db/inquiries.js";
 import * as Properties from "../db/properties.js";
 import { requireAdmin } from "../middleware/adminAuth.js";
+import { rateLimit } from "../middleware/rateLimit.js";
 
 export const inquiriesRouter = Router();
 
+const inquiryLimit = rateLimit({
+  max: 10,
+  windowMinutes: 15,
+  message: "Too many messages sent. Please try again later.",
+});
+
+const MAX_LENGTHS = { name: 200, email: 254, phone: 20, interestedIn: 200, message: 5000 };
+
+function validateText(body) {
+  for (const [field, max] of Object.entries(MAX_LENGTHS)) {
+    const value = body[field];
+    if (value === undefined || value === null) continue;
+    if (typeof value !== "string") return `${field} must be text`;
+    if (value.length > max) return `${field} must be ${max} characters or fewer`;
+  }
+  return null;
+}
+
 // POST /inquiries  { propertyId, name, email, phone, interestedIn, message }
 // Public — anyone visiting the site needs to be able to send a message.
-inquiriesRouter.post("/", async (req, res, next) => {
+inquiriesRouter.post("/", inquiryLimit, async (req, res, next) => {
   try {
-    const { propertyId, name, email, phone, interestedIn, message } = req.body;
+    const body = req.body ?? {};
+    const { propertyId, name, email, phone, interestedIn, message } = body;
     if (!name || !email || !message) {
       return res.status(400).json({ error: "name, email, and message are required" });
     }
-    if (phone && !/^(09|\+639)\d{9}$/.test(phone.trim())) {
+    const textError = validateText(body);
+    if (textError) return res.status(400).json({ error: textError });
+    if (phone &&!/^(09|\+639)\d{9}$/.test(phone.trim())) {
       return res.status(400).json({ error: "phone must be a mobile number like 09123456789 or +639123456789" });
     }
     if (propertyId) {

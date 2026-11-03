@@ -20,3 +20,10 @@ backup*.sql
 # Logs
 *.log
 npm-debug.log*
+
+# Private keys and certificates
+*.pem
+*.key
+
+# Local Vercel CLI link and pulled settings
+.vercel/

@@ -76,7 +76,7 @@ grading lives in your **workspace** repository. Create `project/README.md` there
 
 **Repository:** https://github.com/yourusername/your-repo-name
 **Live site:** https://yourusername.github.io/your-repo-name/
-**API:** https://your-api.onrender.com/healthz
+**API:** https://your-api.onrender.com/health
 ```
 
 Without this, your project is a repository nobody can connect to a student. Do it
