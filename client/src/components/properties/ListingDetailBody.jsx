@@ -8,8 +8,7 @@ import "./ListingDetailBody.css";
 /**
  * The actual property detail content — photos, facts, description,
  * links, and a "Contact about this property" button. Shared between
- * the standalone /listings/:id page (for direct links/bookmarks) and
- * ListingDetailModal (the popup opened from a card click).
+ * the standalone /listings/:id page.
  */
 export function ListingDetailBody({ property: p }) {
   const photos = parsePhotoUrls(p.photo_urls);
