@@ -30,6 +30,7 @@ Do not assume folder names or configurations without checking the actual project
 - Ask for my approval before committing or pushing.
 - Use Pull Requests when submitting changes to main.
 - Never delete branches or discard existing changes without permission.
+- Never add Co-Authored-By lines or any other Claude attribution to commits or PR descriptions.
 
 ## 3. Database Safety
 
