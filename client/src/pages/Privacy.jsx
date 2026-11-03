@@ -1,0 +1,82 @@
+import "./Privacy.css";
+
+/* ---------------------------------------------------------
+   BEFORE THIS PAGE GOES LIVE: replace every <Fill> and <Review> below.
+   Each one shows as a highlighted note on the page until it's removed.
+   Search this file for "<Fill" and "<Review" to find them all.
+---------------------------------------------------------- */
+function Fill({ children }) {
+  return <mark className="privacy__todo">[FILL IN: {children}]</mark>;
+}
+function Review({ children }) {
+  return <mark className="privacy__todo">[REVIEW: {children}]</mark>;
+}
+
+export function Privacy() {
+  return (
+    <section className="section">
+      <div className="shell privacy">
+        <h2>Privacy Policy</h2>
+        <p className="privacy__updated">Last updated: <Fill>date</Fill></p>
+
+        <p>
+          This page explains what Prime Meridian Realty collects when you send us a message through
+          this website, why we collect it, and how you can ask us to delete it.
+        </p>
+
+        <h3>What we collect</h3>
+        <p>When you send us a message, we keep:</p>
+        <ul>
+          <li>your name and email address</li>
+          <li>your phone number, if you choose to give it</li>
+          <li>your message, and what you told us you're interested in</li>
+          <li>which property you asked about, if any</li>
+          <li>the date and time you sent it</li>
+        </ul>
+        <p>
+          You don't need an account to browse this site or to contact us, and we don't use
+          advertising or analytics trackers.
+        </p>
+
+        <h3>Why we collect it</h3>
+        <p>
+          We only use your name, email and phone number to reply to your inquiry. We don't use them
+          for marketing, and we don't sell them.
+        </p>
+
+        <h3>Who can see it</h3>
+        <p>
+          We don't share your details with anyone. Your message can only be read through our
+          password-protected admin page. The companies that run this website store and transmit it
+          for us as part of that service: Vercel (website), Render (server) and Neon (database).{" "}
+          <Review>confirm this matches who actually sees messages and how you handle them</Review>
+        </p>
+        <p>
+          When you use the site, these services and the ones below may also receive technical details
+          such as your IP address. We briefly use IP addresses to limit repeated login attempts and
+          messages. Our home page plays a video from YouTube, and the site's fonts load from Google
+          Fonts, so those companies receive that information too, under their own privacy policies.
+        </p>
+
+        <h3>How long we keep it</h3>
+        <p>
+          We keep your message for <Fill>how long, e.g. "up to 2 years after our last contact"</Fill>,
+          then delete it.
+        </p>
+
+        <h3>Asking us to delete your data</h3>
+        <p>
+          To ask what we hold about you, or to have it corrected or deleted, email us
+          at <Fill>contact email address</Fill> from the address you contacted us with. We'll respond
+          within <Fill>number of days</Fill>.
+        </p>
+        <p>
+          <Review>
+            have this page checked against the Philippine Data Privacy Act of 2012 (RA 10173),
+            including whether you need to name a data protection officer here
+          </Review>
+        </p>
+      </div>
+    </section>
+  );
+}

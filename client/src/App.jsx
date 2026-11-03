@@ -5,6 +5,7 @@ import { Listings } from "./pages/Listings";
 import { ListingDetail } from "./pages/ListingDetail";
 import { AboutUs } from "./pages/AboutUs";
 import { Contact } from "./pages/Contact";
+import { Privacy } from "./pages/Privacy";
 import { NotFound } from "./pages/NotFound";
 import { AdminGate } from "./pages/admin/AdminGate";
 import { AdminLayout } from "./pages/admin/AdminLayout";
@@ -25,6 +26,7 @@ export default function App() {
         {}
         <Route path="/about" element={<Navigate to="/about-us" replace />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/privacy" element={<Privacy />} />
         <Route path="*" element={<NotFound />} />
       </Route>
 
