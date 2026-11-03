@@ -5,7 +5,7 @@ const SERVICES = [
   {
     title: "Brokerage",
     body: "Buying, selling, and leasing of real estate properties.",
-    photo: "/images/neighborhood-dusk-800.webp",
+    photo: "/images/hero-neighborhood-800.webp",
   },
   {
     title: "Documentation",

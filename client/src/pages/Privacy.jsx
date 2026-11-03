@@ -16,7 +16,7 @@ export function Privacy() {
   return (
     <section className="section">
       <div className="shell privacy">
-        <h2>Privacy Policy</h2>
+        <h1 className="heading-xl">Privacy Policy</h1>
         <p className="privacy__updated">Last updated: <Fill>date</Fill></p>
 
         <p>
@@ -52,10 +52,10 @@ export function Privacy() {
           <Review>confirm this matches who actually sees messages and how you handle them</Review>
         </p>
         <p>
-          When you use the site, these services and the ones below may also receive technical details
-          such as your IP address. We briefly use IP addresses to limit repeated login attempts and
-          messages. Our home page plays a video from YouTube, and the site's fonts load from Google
-          Fonts, so those companies receive that information too, under their own privacy policies.
+          When you use the site, these services may also receive technical details such as your IP
+          address. We briefly use IP addresses to limit repeated login attempts and messages. If a
+          listing shows a photo hosted on another website, or you follow a map or video link, that
+          website receives this information too, under its own privacy policy.
         </p>
 
         <h3>How long we keep it</h3>

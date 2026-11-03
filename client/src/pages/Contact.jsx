@@ -2,7 +2,10 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { api } from "../lib/api";
 import { PHONE, PHONE_HREF } from "../lib/contact";
+import { COMPANY } from "../lib/siteContent";
 import { InquiryForm } from "../components/connect/InquiryForm";
+import { Content } from "../components/ui/Content";
+import { SectionLabel } from "../components/ui/SectionLabel";
 import "./Contact.css";
 
 export function Contact() {
@@ -35,29 +38,46 @@ export function Contact() {
 
   return (
     <section className="section">
-      <div className="shell contact-grid">
-        <div>
-          <h2>Contact Prime Meridian</h2>
-          <p className="contact-lede">{lede}</p>
+      <div className="shell">
+        <SectionLabel>Contact</SectionLabel>
+        <h1 className="heading-xl">Contact Prime Meridian</h1>
+        <p className="lede contact-lede">{lede}</p>
 
-          <InquiryForm
-            idPrefix="cf"
-            className="contact-form"
-            propertyId={property?.id ?? null}
-            placeholder={placeholder}
-          />
-        </div>
+        <div className="contact-grid">
+          <div className="contact-panel">
+            <InquiryForm
+              idPrefix="cf"
+              className="contact-form"
+              propertyId={property?.id ?? null}
+              placeholder={placeholder}
+            />
+          </div>
 
-        <div className="contact-photo">
-          <div className="contact-photo__scrim" />
-          <div className="contact-photo__content">
-           <a href={PHONE_HREF} className="contact-photo__phone">{PHONE}</a>
-            <p><strong>Response time.</strong> John Doe typically replies within one business day.</p>
-            <p>
+          <aside className="contact-details">
+            <h2 className="contact-details__title">Get in touch directly</h2>
+            <dl className="contact-details__list">
+              <div>
+                <dt>Phone</dt>
+                <dd>{PHONE_HREF ? <a href={PHONE_HREF}>{PHONE}</a> : <Content value={PHONE} />}</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><Content value={COMPANY.email} /></dd>
+              </div>
+              <div>
+                <dt>Office</dt>
+                <dd><Content value={COMPANY.address} /></dd>
+              </div>
+              <div>
+                <dt>Response time</dt>
+                <dd><Content value={COMPANY.responseTime} /></dd>
+              </div>
+            </dl>
+            <p className="contact-details__note">
               <strong>Dispute matters.</strong> If you're contacting us about an active dispute,
               include any case or reference number you already have so it can be routed correctly.
             </p>
-          </div>
+          </aside>
         </div>
       </div>
     </section>

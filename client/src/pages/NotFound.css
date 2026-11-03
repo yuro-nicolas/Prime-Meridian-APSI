@@ -1,0 +1,9 @@
+.not-found { text-align: center; }
+.not-found__text { margin-top: var(--space-2); }
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: var(--space-4);
+}

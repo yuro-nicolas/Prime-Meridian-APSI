@@ -1,10 +1,8 @@
 .connect-modal__overlay {
   position: fixed;
   inset: 0;
-  /* Higher than .listing-modal__overlay (70) — this needs to stack on
-     top when opened from "Contact about this property" inside it. */
   z-index: 80;
-  background: rgba(18, 36, 28, 0.55);
+  background: rgba(18, 25, 30, 0.65);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -29,7 +27,7 @@
   padding: 28px 26px;
 }
 
-.connect-modal h3 { font-size: 1.4rem; margin-bottom: 20px; }
+.connect-modal h3 { font-size: 1.625rem; font-weight: 800; margin-bottom: 16px; padding-right: 40px; }
 .connect-modal__context {
   margin: -14px 0 18px;
   font-size: 0.85rem;
@@ -40,8 +38,8 @@
   position: absolute;
   top: 14px;
   right: 14px;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   border: none;
   background: var(--sage-100);
   color: var(--ink-soft);
@@ -54,17 +52,6 @@
 }
 .connect-modal__close:hover { background: var(--sage-150); color: var(--ink); }
 
-.connect-modal__form .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
-.connect-modal__form label { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
-.connect-modal__form input,
-.connect-modal__form select,
-.connect-modal__form textarea {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-s);
-  padding: 11px 13px;
-  background: var(--surface);
-  width: 100%;
-}
 .connect-modal__form .btn { width: 100%; justify-content: center; margin-top: 4px; }
 
 @keyframes connect-fade {
