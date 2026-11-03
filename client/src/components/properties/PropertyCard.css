@@ -28,6 +28,13 @@
   object-fit: cover;
   transition: transform .4s ease;
 }
+.card__figure svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 14px;
+  box-sizing: border-box;
+}
 .card:hover .card__figure img { transform: scale(1.05); }
 .card__status { position: absolute; top: 14px; left: 14px; }
 

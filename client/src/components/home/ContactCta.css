@@ -15,7 +15,7 @@
 .contact-cta__content {
   position: relative;
   padding: clamp(64px, 10vw, 128px) var(--space-3);
-  background: rgba(12, 18, 22, 0.76);
+  background: rgba(12, 24, 18, 0.76);
   text-align: center;
 }
 .contact-cta__title { margin: 0 auto; max-width: 18ch; color: var(--on-dark); }

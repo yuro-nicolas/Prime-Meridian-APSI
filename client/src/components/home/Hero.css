@@ -19,8 +19,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(10, 15, 19, 0.88) 0%, rgba(10, 15, 19, 0.72) 55%, rgba(10, 15, 19, 0.28) 100%),
-    linear-gradient(0deg, rgba(10, 15, 19, 0.6) 0%, rgba(10, 15, 19, 0) 60%);
+    linear-gradient(90deg, rgba(10, 21, 16, 0.88) 0%, rgba(10, 21, 16, 0.72) 55%, rgba(10, 21, 16, 0.28) 100%),
+    linear-gradient(0deg, rgba(10, 21, 16, 0.6) 0%, rgba(10, 21, 16, 0) 60%);
 }
 .hero__content {
   position: relative;
@@ -53,7 +53,7 @@
 @media (max-width: 760px) {
   .hero { margin: 8px; min-height: 620px; }
   .hero__scrim {
-    background: linear-gradient(0deg, rgba(10, 15, 19, 0.92) 0%, rgba(10, 15, 19, 0.8) 70%, rgba(10, 15, 19, 0.62) 100%);
+    background: linear-gradient(0deg, rgba(10, 21, 16, 0.92) 0%, rgba(10, 21, 16, 0.8) 70%, rgba(10, 21, 16, 0.62) 100%);
   }
   .hero__content { padding: var(--space-5) 20px; }
   .hero__actions .btn { flex: 1 1 100%; }

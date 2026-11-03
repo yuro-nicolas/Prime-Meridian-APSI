@@ -2,7 +2,6 @@ import { BROKER, COMPANY } from "../lib/siteContent";
 import { BrokerPortrait } from "../components/home/BrokerPortrait";
 import { ContactCta } from "../components/home/ContactCta";
 import { Services } from "../components/home/Services";
-import { Stats } from "../components/home/Stats";
 import { Content } from "../components/ui/Content";
 import { SectionLabel } from "../components/ui/SectionLabel";
 import "./AboutUs.css";
@@ -43,7 +42,6 @@ export function AboutUs() {
         </div>
       </section>
 
-      <Stats />
       <Services />
 
       <section className="section--spaced">

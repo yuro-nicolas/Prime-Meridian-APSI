@@ -27,12 +27,6 @@ export const BROKER = {
   ],
 };
 
-export const STATS = [
-  { label: "Years in practice", value: "[FILL IN: number of years]" },
-  { label: "Properties sold or leased", value: "[FILL IN: number of properties]" },
-  { label: "Disputes mediated", value: "[FILL IN: number of disputes]" },
-];
-
 export function isPlaceholder(value) {
   return typeof value === "string" && value.startsWith("[FILL IN");
 }

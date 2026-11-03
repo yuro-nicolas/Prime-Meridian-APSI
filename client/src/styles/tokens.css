@@ -5,34 +5,37 @@
 ---------------------------------------------------------- */
 :root {
   /* Color */
-  --bg: #F4F5F3;
+  --bg: #F5F7F3;
   --surface: #FFFFFF;
-  --ink: #14181B;
-  --ink-soft: #4A5560;
-  --accent: #4F6F82;
-  --accent-dark: #3D5868;
-  --tint: #E6ECEF;
-  --line: #DDE1E3;
-  --dark: #12191E;
+  --ink: #17251D;
+  --ink-soft: #48584E;
+  --accent: #2B5E4C;
+  --accent-dark: #1E4B3D;
+  --tint: #E9EFE6;
+  --line: #D8DED2;
+  --dark: #12241C;
   --on-dark: #FFFFFF;
-  --on-dark-soft: #D5DEE3;
+  --on-dark-soft: #DCE5D9;
   --danger: #A32A2A;
 
-  --status-for-sale: #4F6F82;
+  --status-for-sale: #2B5E4C;
   --status-pending: #8A5A12;
-  --status-sold: #4F5860;
+  --status-sold: #56625A;
 
   /* Older names, still used by the admin pages. They point at the
      palette above so those pages match without a layout rewrite. */
   --green-900: var(--dark);
-  --green-700: var(--accent);
+  --green-700: var(--accent-dark);
   --green-600: var(--accent);
-  --green-500: var(--accent);
-  --sage-300: var(--on-dark-soft);
-  --sage-150: var(--line);
+  --green-500: #3E7360;
+  --sage-300: #A7BEA9;
+  --sage-150: #DCE5D9;
   --sage-100: var(--tint);
   --brass: var(--accent);
   --brass-dark: var(--accent-dark);
+
+  /* The door color on the house figures, kept from the original site. */
+  --house-trim: #A9814C;
 
   /* Radius */
   --radius-s: 12px;
@@ -57,8 +60,8 @@
   --space-6: 64px;
 
   /* Elevation */
-  --shadow-card: 0 18px 40px -28px rgba(18, 25, 30, 0.35);
-  --shadow-lift: 0 28px 56px -28px rgba(18, 25, 30, 0.5);
+  --shadow-card: 0 18px 40px -28px rgba(18, 36, 28, 0.35);
+  --shadow-lift: 0 28px 56px -28px rgba(18, 36, 28, 0.5);
 }
 
 @media (max-width: 760px) {

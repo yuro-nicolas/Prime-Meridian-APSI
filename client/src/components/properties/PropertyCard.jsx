@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { fmtArea, fmtPrice, propertyLocation, propertyName, parsePhotoUrls } from "../../lib/api";
+import { HouseIllustration } from "../ui/HouseIllustration";
 import { StatusBadge } from "../ui/StatusBadge";
-import { PhotoPlaceholder } from "./PhotoPlaceholder";
 import "./PropertyCard.css";
 
 function plural(count, word) {
@@ -31,7 +31,7 @@ export function PropertyCard({ property: p }) {
       <div className="card__figure">
         {photos[0]
           ? <img src={photos[0]} alt="" loading="lazy" decoding="async" width="800" height="600" />
-          : <PhotoPlaceholder />}
+          : <HouseIllustration style={p.style} decorative />}
         {p.status && <span className="card__status"><StatusBadge status={p.status} /></span>}
       </div>
       <div className="card__body">

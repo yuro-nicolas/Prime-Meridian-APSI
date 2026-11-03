@@ -4,7 +4,7 @@ import { PHONE, PHONE_HREF } from "../../lib/contact";
 import { Content } from "../ui/Content";
 import { StatusBadge } from "../ui/StatusBadge";
 import { ConnectModal } from "../connect/ConnectModal";
-import { PhotoPlaceholder } from "./PhotoPlaceholder";
+import { HouseIllustration } from "../ui/HouseIllustration";
 import "./ListingDetailBody.css";
 
 /**
@@ -37,7 +37,7 @@ export function ListingDetailBody({ property: p }) {
         <div className="detail__figure">
           {photos.length > 0
             ? <img src={photos[activePhoto]} alt={`${name}, photo ${activePhoto + 1} of ${photos.length}`} width="1280" height="720" />
-            : <PhotoPlaceholder />}
+            : <HouseIllustration style={p.style} />}
           {p.status && <span className="detail__status"><StatusBadge status={p.status} /></span>}
           {photos.length > 1 && (
             <>
