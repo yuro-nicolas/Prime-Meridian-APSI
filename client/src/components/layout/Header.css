@@ -2,82 +2,89 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--green-900);
-  box-shadow: 0 4px 20px -8px rgba(10, 26, 18, 0.35);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
 }
 
 .nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 24px;
-  padding: 16px var(--space-3);
+  gap: var(--space-3);
+  min-height: 76px;
+  padding: 12px var(--space-3);
   max-width: var(--shell);
   margin: 0 auto;
 }
 
-.nav__cluster {
+.logo {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-left: -6px;
-}
-
-.logo-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 1px dashed var(--sage-300);
-  border-radius: 50%;
-  color: var(--sage-100);
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
+  gap: 12px;
   text-decoration: none;
   flex-shrink: 0;
 }
-
-.nav__links {
+.logo__mark {
   display: flex;
-  gap: 40px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--on-dark);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.logo__name {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.nav__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
   transition: opacity 0.15s ease;
 }
-.nav__links.is-buffering {
+.nav__right.is-buffering {
   opacity: 0.55;
   pointer-events: none;
   cursor: wait;
 }
+.nav__links {
+  display: flex;
+  gap: var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 .nav__link {
-  text-decoration: none;
-  font-size: 0.92rem;
-  letter-spacing: 0.01em;
-  color: var(--sage-300);
+  display: block;
   padding: 6px 2px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
   border-bottom: 2px solid transparent;
   transition: color .15s ease, border-color .15s ease;
 }
-.nav__link:hover { color: var(--sage-100); }
+.nav__link:hover { color: var(--ink); }
 .nav__link.is-active {
-  color: var(--sage-100);
-  border-color: var(--brass);
+  color: var(--ink);
   font-weight: 600;
+  border-color: var(--accent);
 }
+.nav__cta { min-height: 44px; padding: 10px 24px; }
 
-@media (max-width: 900px) {
-  .nav__links { gap: 24px; }
+@media (max-width: 860px) {
+  .nav { min-height: 68px; padding: 10px 20px; }
+  .nav__right { display: none; }
 }
-
-@media (max-width: 760px) {
-  .nav { padding: 14px 20px; }
-  /* Below this width the hamburger's own full-screen overlay is the
-     way to navigate — the inline links would just wrap awkwardly. */
-  .nav__links { display: none; }
+@media (max-width: 380px) {
+  .logo__name { font-size: 1.0625rem; }
 }

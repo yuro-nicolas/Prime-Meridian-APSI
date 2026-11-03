@@ -1,4 +1,53 @@
-.site-footer { background: var(--green-900); padding: 36px 0; margin-top: 0; }
-.site-footer__row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; color: var(--sage-300); font-size: 0.88rem; }
-.site-footer__phone { color: var(--sage-100); text-decoration: none; font-weight: 600; }
-.site-footer__phone:hover { color: var(--brass); }
+.site-footer {
+  margin-top: var(--space-6);
+  padding: var(--space-6) 0 var(--space-4);
+  background: var(--dark);
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+  color: var(--on-dark-soft);
+}
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.4fr;
+  gap: var(--space-5);
+}
+.site-footer__name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--on-dark);
+}
+.site-footer__line { margin-top: var(--space-1); max-width: 34ch; }
+.site-footer__heading {
+  margin-bottom: 12px;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  color: var(--on-dark);
+}
+.site-footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-footer__links a { text-decoration: none; }
+.site-footer__links a:hover { color: var(--on-dark); text-decoration: underline; }
+.site-footer a:focus-visible { outline-color: var(--on-dark); }
+.site-footer__legal {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-5);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 760px) {
+  .site-footer__grid { grid-template-columns: 1fr; gap: var(--space-4); }
+  /* Clears the floating Let's Connect button. */
+  .site-footer { padding-bottom: 88px; }
+}

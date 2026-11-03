@@ -1,39 +1,52 @@
 /* ---------------------------------------------------------
    Design tokens — the single source of truth for color, type,
    and spacing. Every component reads from these instead of
-   hardcoding values. See project/03-design-system for the
-   token sheet these values come from.
+   hardcoding values.
 ---------------------------------------------------------- */
 :root {
   /* Color */
-  --ink: #17251D;
-  --ink-soft: #48584E;
-  --green-900: #12241C;
-  --green-700: #1E4B3D;
-  --green-600: #2B5E4C;
-  --green-500: #3E7360;
-  --sage-300: #A7BEA9;
-  --sage-150: #DCE5D9;
-  --sage-100: #E9EFE6;
-  --bg: #FFFFFF;
+  --bg: #F4F5F3;
   --surface: #FFFFFF;
-  --brass: #A9814C;
-  --brass-dark: #8A6A3C;
-  --line: #D8DED2;
-  --status-for-sale: #2B5E4C;
-  --status-pending: #A9814C;
-  --status-sold: #6E7A70;
+  --ink: #14181B;
+  --ink-soft: #4A5560;
+  --accent: #4F6F82;
+  --accent-dark: #3D5868;
+  --tint: #E6ECEF;
+  --line: #DDE1E3;
+  --dark: #12191E;
+  --on-dark: #FFFFFF;
+  --on-dark-soft: #D5DEE3;
+  --danger: #A32A2A;
+
+  --status-for-sale: #4F6F82;
+  --status-pending: #8A5A12;
+  --status-sold: #4F5860;
+
+  /* Older names, still used by the admin pages. They point at the
+     palette above so those pages match without a layout rewrite. */
+  --green-900: var(--dark);
+  --green-700: var(--accent);
+  --green-600: var(--accent);
+  --green-500: var(--accent);
+  --sage-300: var(--on-dark-soft);
+  --sage-150: var(--line);
+  --sage-100: var(--tint);
+  --brass: var(--accent);
+  --brass-dark: var(--accent-dark);
 
   /* Radius */
-  --radius-s: 3px;
-  --radius-m: 6px;
+  --radius-s: 12px;
+  --radius-m: 20px;
+  --radius-l: 32px;
+  --radius-pill: 999px;
 
   /* Type */
-  --font-display: 'Fraunces', serif;
-  --font-body: 'Public Sans', sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
 
   /* Layout */
-  --shell: 1120px;
+  --shell: 1240px;
+  --section-gap: 112px;
 
   /* Spacing (8px base unit) */
   --space-1: 8px;
@@ -41,4 +54,16 @@
   --space-3: 24px;
   --space-4: 32px;
   --space-5: 48px;
+  --space-6: 64px;
+
+  /* Elevation */
+  --shadow-card: 0 18px 40px -28px rgba(18, 25, 30, 0.35);
+  --shadow-lift: 0 28px 56px -28px rgba(18, 25, 30, 0.5);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --radius-l: 20px;
+    --section-gap: 64px;
+  }
 }
