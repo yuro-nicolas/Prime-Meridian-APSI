@@ -33,9 +33,9 @@ Do not assume folder names or configurations without checking the actual project
 
 ## 3. Database Safety
 
-- NEVER use the production DATABASE_URL for local development.
-- Use a separate development database branch in Neon.
-- Keep the production database connection exclusively in the production hosting environment.
+- Local development intentionally uses the production Neon database. There is no separate development database.
+- Treat every local database connection as production.
+- Always ask me before running any command that writes to the database, including migrations, seeds, deletes, and scripts.
 - Never execute destructive SQL commands against production.
 - Never drop, truncate, or overwrite production tables without explicit approval.
 - Explain database changes before executing them.
