@@ -8,11 +8,14 @@ import { HouseIllustration } from "../ui/HouseIllustration";
 import "./ListingDetailBody.css";
 
 /**
- * The property page's content: photos, price, key details, description,
- * links, and a contact card that stays in view on desktop. Details a
- * listing doesn't have are left out rather than shown empty.
+ * A property's content: photos, price, key details, description, links
+ * and a contact card. Shared by the popup (ListingDetailModal) and the
+ * /listings/:id page used for direct links. Details a listing doesn't
+ * have are left out rather than shown empty.
  */
-export function ListingDetailBody({ property: p }) {
+export function ListingDetailBody({ property: p, inModal = false }) {
+  const Title = inModal ? "h2" : "h1";
+  const Heading = inModal ? "h3" : "h2";
   const photos = parsePhotoUrls(p.photo_urls);
   const features = parseFeatures(p.other_features);
   const [activePhoto, setActivePhoto] = useState(0);
@@ -80,7 +83,7 @@ export function ListingDetailBody({ property: p }) {
 
       <header className="detail__head">
         <div>
-          <h1 className="detail__name">{name}</h1>
+          <Title className="detail__name">{name}</Title>
           {location && <p className="detail__location">{location}</p>}
         </div>
         <div className="detail__price">{price}</div>
@@ -101,13 +104,13 @@ export function ListingDetailBody({ property: p }) {
         <div className="detail__main">
           {p.description && (
             <section>
-              <h2 className="detail__heading">About this property</h2>
+              <Heading className="detail__heading">About this property</Heading>
               <p className="detail__desc">{p.description}</p>
             </section>
           )}
           {features.length > 0 && (
             <section>
-              <h2 className="detail__heading">Features</h2>
+              <Heading className="detail__heading">Features</Heading>
               <ul className="detail__features">
                 {features.map((f) => <li key={f} className="detail__feature-tag">{f}</li>)}
               </ul>
@@ -115,7 +118,7 @@ export function ListingDetailBody({ property: p }) {
           )}
           {p.other_info && (
             <section>
-              <h2 className="detail__heading">Good to know</h2>
+              <Heading className="detail__heading">Good to know</Heading>
               <p className="detail__desc">{p.other_info}</p>
             </section>
           )}
@@ -136,7 +139,7 @@ export function ListingDetailBody({ property: p }) {
         </div>
 
         <aside className="detail__contact" aria-label="Contact about this property">
-          <h2 className="detail__contact-title">Interested in this property?</h2>
+          <Heading className="detail__contact-title">Interested in this property?</Heading>
           <p className="detail__contact-price">{price}</p>
           <button type="button" className="btn btn--primary detail__contact-btn" onClick={() => setShowContact(true)}>
             Contact about this property

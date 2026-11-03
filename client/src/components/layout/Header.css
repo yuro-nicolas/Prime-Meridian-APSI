@@ -76,7 +76,7 @@
   border-bottom: 2px solid transparent;
   transition: color .15s ease, border-color .15s ease;
 }
-.nav__link:hover { color: var(--ink); }
+.nav__link:hover { color: var(--accent); border-color: var(--accent); }
 .nav__link.is-active {
   color: var(--ink);
   font-weight: 600;

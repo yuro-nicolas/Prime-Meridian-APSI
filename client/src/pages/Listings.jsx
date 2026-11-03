@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useProperties } from "../hooks/useProperties";
 import { PropertyCard } from "../components/properties/PropertyCard";
+import { ListingDetailModal } from "../components/properties/ListingDetailModal";
 import { FilterBar } from "../components/properties/FilterBar";
 import { PUBLIC_STATUSES, CATEGORIES } from "../components/properties/propertyFormConstants";
 import { SectionLabel } from "../components/ui/SectionLabel";
@@ -13,6 +14,8 @@ const DEFAULT_FILTERS = { status: "all", category: "all", minPrice: "", maxPrice
 export function Listings() {
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [viewingId, setViewingId] = useState(null);
+  const closeListing = useCallback(() => setViewingId(null), []);
 
   const query = {};
   if (filters.status !== "all") query.status = filters.status;
@@ -88,10 +91,12 @@ export function Listings() {
         )}
         {loadStatus === "ready" && properties.length > 0 && (
           <div className="listing-grid">
-            {properties.map((p) => <PropertyCard key={p.id} property={p} />)}
+            {properties.map((p) => <PropertyCard key={p.id} property={p} onView={setViewingId} />)}
           </div>
         )}
       </div>
+
+      {viewingId && <ListingDetailModal propertyId={viewingId} onClose={closeListing} />}
     </section>
   );
 }

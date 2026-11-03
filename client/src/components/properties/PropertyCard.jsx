@@ -10,11 +10,12 @@ function plural(count, word) {
 
 /**
  * Molecule. One property, rendered identically wherever it appears
- * (Home's featured listings, the Listings grid, similar listings).
- * The whole card links to the property's own page. Details a listing
- * doesn't have are left out rather than shown empty.
+ * (Home's featured listings, the Listings grid). A plain click calls
+ * `onView`, which opens the popup. The card stays a real link to the
+ * property's own page, so opening it in a new tab still works. Details
+ * a listing doesn't have are left out rather than shown empty.
  */
-export function PropertyCard({ property: p }) {
+export function PropertyCard({ property: p, onView }) {
   const photos = parsePhotoUrls(p.photo_urls);
   const price = fmtPrice(p.price);
   const name = propertyName(p);
@@ -26,8 +27,14 @@ export function PropertyCard({ property: p }) {
     fmtArea(p.floor_area_sqm) || fmtArea(p.lot_area_sqm),
   ].filter(Boolean);
 
+  function handleClick(e) {
+    if (!onView || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onView(p.id);
+  }
+
   return (
-    <Link to={`/listings/${p.id}`} className="card">
+    <Link to={`/listings/${p.id}`} className="card" onClick={handleClick}>
       <div className="card__figure">
         {photos[0]
           ? <img src={photos[0]} alt="" loading="lazy" decoding="async" width="800" height="600" />

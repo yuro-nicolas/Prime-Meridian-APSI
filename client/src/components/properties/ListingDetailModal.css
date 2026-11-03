@@ -1,0 +1,137 @@
+.listing-modal__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(18, 36, 28, 0.65);
+  animation: listing-modal-fade .18s ease;
+}
+
+.listing-modal {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 1040px;
+  max-height: 88vh;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--radius-m);
+  box-shadow: 0 32px 64px -24px rgba(10, 26, 18, 0.5);
+  animation: listing-modal-rise .22s cubic-bezier(.2, .8, .2, 1);
+}
+.listing-modal:focus { outline: none; }
+
+/* Only the content scrolls, so the close button is always in view. */
+.listing-modal__scroll {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.listing-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: background .15s ease;
+}
+.listing-modal__close:hover { background: var(--sage-150); }
+
+/* Image on the left and details on the right, as on the original site. */
+.listing-modal .detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: var(--space-4);
+  align-items: start;
+}
+.listing-modal .detail__gallery {
+  position: sticky;
+  top: 0;
+  grid-column: 1;
+  grid-row: 1 / span 3;
+}
+.listing-modal .detail__head,
+.listing-modal .facts,
+.listing-modal .detail__columns { grid-column: 2; }
+
+.listing-modal .detail__figure {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-m);
+}
+.listing-modal .detail__figure svg { padding: 24px; }
+.listing-modal .detail__head {
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: 0;
+  padding-right: var(--space-3);
+}
+.listing-modal .detail__name { font-size: 1.625rem; letter-spacing: -0.02em; }
+.listing-modal .detail__location { margin-top: 4px; font-size: 1rem; }
+.listing-modal .detail__price { font-size: 1.75rem; }
+
+.listing-modal .facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+}
+.listing-modal .facts__item { padding: 12px 14px; background: var(--bg); border-radius: var(--radius-s); }
+.listing-modal .facts__value { font-size: 1.0625rem; }
+
+.listing-modal .detail__columns {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+.listing-modal .detail__main { gap: var(--space-3); }
+.listing-modal .detail__heading { margin-bottom: var(--space-1); font-size: 1.125rem; }
+.listing-modal .detail__links .btn { padding-inline: 18px; }
+.listing-modal .detail__contact {
+  position: static;
+  padding: var(--space-3);
+  background: var(--bg);
+  border-radius: var(--radius-s);
+  box-shadow: none;
+}
+/* The price is already at the top of the popup. */
+.listing-modal .detail__contact-price { display: none; }
+.listing-modal .detail__contact-title { font-size: 1.125rem; }
+
+@keyframes listing-modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes listing-modal-rise {
+  from { opacity: 0; transform: translateY(14px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 860px) {
+  .listing-modal__overlay { padding: 12px; }
+  .listing-modal { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+  .listing-modal__scroll { padding: 64px 20px 24px; }
+  .listing-modal .detail { display: block; }
+  .listing-modal .detail__gallery { position: static; }
+  .listing-modal .detail__head { margin-top: var(--space-3); padding-right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listing-modal__overlay, .listing-modal { animation: none; }
+}
