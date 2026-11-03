@@ -193,31 +193,6 @@ Each row is answered Yes, No or N/A, with what I checked. Row 6 is a No because 
 | 30 | Images, fonts and other assets are mine, licensed, or credited | Yes | The house illustration and icons are SVGs I made with AI help, recorded in `AI-USAGE.md`. The fonts Plus Jakarta Sans and Inter are self-hosted under the SIL Open Font License, with the licenses in `client/public/fonts/`. The photos are in `client/public/images/`. |
 | 31 | Repository visibility is deliberate, and I checked it after my last push | Yes | The repository is public on purpose, because the course requires a public repository. I checked Settings > General after my last push; it shows Public. |
 
-### Anything I found and fixed
-
-The checklist caught that 13 of my commits showed my personal Gmail address as the author email, which anyone could see on GitHub. I rewrote those commits to my GitHub noreply address with `git filter-repo`, force-pushed, and turned on GitHub's email privacy settings so it cannot happen again. It also caught that the class template's GitHub Pages workflow was still running on every push even though I deploy with Vercel, so I deleted it, and that the API allowed every website when `CORS_ORIGIN` was not set, so I removed the `*` fallback and set `CORS_ORIGIN` on Render to my Vercel URL.
-
-## Screenshots
-
-**Home**
-![Home page](docs/assets/home.png)
-
-**Listings**
-![Listings page](docs/assets/listings.png)
-
-**About Us**
-![About Us page](docs/assets/about-us.png)
-
-**Contact**
-![Contract Page](docs/assets/contact.png)
-
-
-## What I would do next
-
-- Store admin sessions in the database so logins survive a server restart
-- Add `helmet`, length limits on text fields, and rate limiting on the contact form
-- Let the admin upload listing photos instead of pasting image URLs
-
 ## Author
 
 [github.com/yuro-nicolas](https://github.com/yuro-nicolas)
