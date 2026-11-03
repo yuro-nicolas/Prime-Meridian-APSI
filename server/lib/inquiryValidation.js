@@ -23,6 +23,11 @@ function asText(value) {
   return typeof value === "string" ? value.trim() : "";
 }
 
+// Optional fields may be left out, but can't be something other than text.
+function isWrongType(value) {
+  return value !== undefined && value !== null && typeof value !== "string";
+}
+
 // Accepts spaces and dashes, and returns one consistent format:
 // +639XXXXXXXXX. Returns null if it isn't a Philippine mobile number.
 export function normalizePhone(value) {
@@ -49,15 +54,17 @@ const FIELD_RULES = {
     return null;
   },
   phone(value) {
+    const invalid = "Please enter a valid Philippine mobile number, like 09123456789 or +639123456789.";
+    if (isWrongType(value)) return invalid;
     const phone = asText(value);
     if (!phone) return null; // optional
     if (phone.length > MAX_LENGTHS.phone || !normalizePhone(phone)) {
-      return "Please enter a valid Philippine mobile number, like 09123456789 or +639123456789.";
+      return invalid;
     }
     return null;
   },
   interestedIn(value) {
-    if (asText(value).length > MAX_LENGTHS.interestedIn) {
+    if (isWrongType(value) || asText(value).length > MAX_LENGTHS.interestedIn) {
       return `This must be ${MAX_LENGTHS.interestedIn} characters or fewer.`;
     }
     return null;

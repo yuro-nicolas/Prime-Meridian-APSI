@@ -88,8 +88,9 @@ test("enforces the name and interest limits", () => {
 test("rejects values that are not text", () => {
   for (const bad of [123, true, {}, ["a@b.com"]]) {
     const { errors } = validateInquiry({ name: bad, email: bad, phone: bad, message: bad });
-    assert.deepEqual(Object.keys(errors).sort(), ["email", "message", "name"]);
-    assert.equal(validateInquiry({ ...valid, phone: bad }).values.phone, null);
+    assert.deepEqual(Object.keys(errors).sort(), ["email", "message", "name", "phone"]);
+    assert.ok(errorsFor({ phone: bad }).phone);
+    assert.ok(errorsFor({ interestedIn: bad }).interestedIn);
   }
   assert.deepEqual(Object.keys(validateInquiry(null).errors).sort(), ["email", "message", "name"]);
 });
