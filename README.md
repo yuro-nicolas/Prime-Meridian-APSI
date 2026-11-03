@@ -68,7 +68,7 @@ None of these are committed. Copy each `.env.example` to `.env` and fill it in l
 | `PORT` | server | port for the API. Local only; Render sets it itself |
 | `VITE_API_BASE` | client | URL of the API, no trailing slash. Built into the JavaScript, so never put a secret here |
 
-`.env` is ignored by `.gitignore`. Production values live only in the Render and Vercel dashboards. **Never commit passwords, database credentials or other secrets to GitHub.**
+`.env` is ignored by `.gitignore`. Production values are set in the Render and Vercel dashboards. Local development intentionally uses the production Neon database, so the local `server/.env` also holds its `app_user` connection string. **Never commit passwords, database credentials or other secrets to GitHub.**
 
 ## API
 
@@ -133,7 +133,7 @@ The React client calls the Express API over HTTP using `fetch`. Express checks t
 
 ## Security
 
-Each row is answered Yes, No or N/A, with what I checked. Row 14 is a No because of a limit of Neon's free plan, and row 26 is a No until the Render setting in that row is changed. Both are explained in their rows.
+Each row is answered Yes, No or N/A, with what I checked. Row 6 is a No because local development intentionally uses the production database, row 14 because of a limit of Neon's free plan, and row 26 until the Render setting in that row is changed. All three are explained in their rows.
 
 ### Secrets and credentials
 
@@ -144,7 +144,7 @@ Each row is answered Yes, No or N/A, with what I checked. Row 14 is a No because
 | 3 | No connection string, key, token or password is hardcoded in source, comments or commented-out code | Yes | Searched `client/src` and `server/`. The API URL comes from `VITE_API_BASE`, and the database URL, admin username and password hash come from `process.env`. The only connection strings are the placeholders in `.env.example`. |
 | 4 | Git history is clean: I searched git log -p for password, secret, api key and postgres:// | Yes | Ran `git log -p --all` and searched for those words plus `neon.tech`, `onrender.com` and `passcode`. Every match is a variable name, a comment or a placeholder such as `user:pass@host`; no real value was ever committed. |
 | 5 | Any credential that was ever committed has been rotated | N/A | Nothing to rotate: row 4 found no credential in the history. |
-| 6 | Production credentials live only in my hosting provider's environment settings | Yes | `DATABASE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` and `CORS_ORIGIN` are set in Render's Environment tab, and `VITE_API_BASE` in Vercel's Environment Variables. None are in the repository. |
+| 6 | Production credentials live only in my hosting provider's environment settings | No | `DATABASE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` and `CORS_ORIGIN` are set in Render's Environment tab, and `VITE_API_BASE` in Vercel's Environment Variables. None are in the repository. Local development intentionally uses the production database, so the `app_user` connection string is also in my git-ignored `server/.env`. |
 
 ### GitHub Actions
 
@@ -162,7 +162,7 @@ Each row is answered Yes, No or N/A, with what I checked. Row 14 is a No because
 | # | Check | Yes / No / N/A | Evidence |
 | --- | --- | --- | --- |
 | 13 | Every query taking user input uses parameters, never string concatenation | Yes | Every `pool.query` in `server/db/properties.js` and `server/db/inquiries.js` passes values in an array with `$1, $2…`. The listings filter builds its `WHERE` clause only from fixed strings and adds a placeholder for each value; `sort` is only compared, never inserted. |
-| 14 | The database is not open to the whole internet, or is reachable only by the app | No | Neon's free plan cannot restrict connections by IP, so the host is reachable from the internet. Connecting still needs the password, which only Render has, and `db/pool.js` requires SSL. |
+| 14 | The database is not open to the whole internet, or is reachable only by the app | No | Neon's free plan cannot restrict connections by IP, so the host is reachable from the internet. Connecting still needs the password, which is only in Render and my git-ignored local `server/.env`, and `db/pool.js` requires SSL. |
 | 15 | The database user the app connects as has only the permissions it needs | Yes | The API connects to Neon as `app_user`, which only has CONNECT, USAGE on the `public` schema, SELECT/INSERT/UPDATE/DELETE on `properties` and `inquiries`, and use of their `id` sequences. It cannot create, change or drop tables; I run `schema.sql` and migrations separately as the owner role. |
 | 16 | Seed and sample data is invented, not real people's data | Yes | The six sample listings in `server/db/seed.sql` have made-up addresses and towns. The one real listing has only a subdivision-level address and property details, with no owner name, phone number or email. |
 | 17 | Debug, seed and reset routes are removed before going public | Yes | The API has no seed, reset or debug routes (checked every route in `server/routes/`). `/health` returns only `{ status: "ok" }`. `DELETE /inquiries` clears the admin inbox and requires an admin token. |
