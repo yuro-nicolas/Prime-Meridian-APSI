@@ -54,8 +54,6 @@ React 19, React Router and Vite on the front end; Express 5 and PostgreSQL (`pg`
 
 Sign in at `http://localhost:5173/admin` with `ADMIN_USERNAME` and the password you hashed.
 
-**Upgrading an older database:** if your tables were created from an earlier version of `schema.sql`, run the files in `server/db/migrations/` in order (001 to 005) instead of re-running the schema. Each one is safe to run more than once.
-
 ## Environment variables
 
 None of these are committed. Copy each `.env.example` to `.env` and fill it in locally; on a host, set them in the dashboard.
@@ -65,12 +63,12 @@ None of these are committed. Copy each `.env.example` to `.env` and fill it in l
 | `DATABASE_URL` | server | PostgreSQL connection string. Contains a password |
 | `ADMIN_USERNAME` | server | the admin login name |
 | `ADMIN_PASSWORD_HASH` | server | `salt:hash` from `scripts/generate-password-hash.js`. Never the plain password |
-| `CORS_ORIGIN` | server | the only site allowed to call the API: `http://localhost:5173` locally, the Vercel URL when deployed. Required; there is no wildcard fallback |
+| `CORS_ORIGIN` | server | the only site allowed to call the API: `http://localhost:5173` locally, the Vercel URL when deployed. Always set it: if it is missing, the API allows every site |
 | `NODE_ENV` | server | `development` locally, `production` on Render |
 | `PORT` | server | port for the API. Local only; Render sets it itself |
 | `VITE_API_BASE` | client | URL of the API, no trailing slash. Built into the JavaScript, so never put a secret here |
 
-`.env` is ignored by `.gitignore`. Production values live only in the Render and Vercel dashboards. **Never commit passwords, database credentials or other secrets to GitHub.**
+`.env` is ignored by `.gitignore`. Production values are set in the Render and Vercel dashboards. Local development intentionally uses the production Neon database, so the local `server/.env` also holds its `app_user` connection string. **Never commit passwords, database credentials or other secrets to GitHub.**
 
 ## API
 
@@ -84,7 +82,7 @@ All request and response bodies are JSON. Admin routes need the header `Authoriz
 | POST | `/properties` | admin | create a listing |
 | PUT | `/properties/:id` | admin | update a listing |
 | DELETE | `/properties/:id` | admin | delete a listing |
-| POST | `/inquiries` | public | send a message: `{ name, email, message, phone?, interestedIn?, propertyId? }` |
+| POST | `/inquiries` | public | send a message: `{ name, email, message, phone?, interestedIn?, propertyId? }`. Limited to 10 requests per IP every 15 minutes |
 | GET | `/inquiries` | admin | list all messages |
 | PATCH | `/inquiries/:id` | admin | mark read or unread: `{ isRead }` |
 | DELETE | `/inquiries/:id` | admin | delete one message |
@@ -135,7 +133,7 @@ The React client calls the Express API over HTTP using `fetch`. Express checks t
 
 ## Security
 
-Each row is answered Yes, No or N/A, with what I checked. The one No (row 14) is a limit of Neon's free plan and is explained in its row.
+Each row is answered Yes, No or N/A, with what I checked. Row 6 is a No because local development intentionally uses the production database, row 12 because the repository is now private, row 14 because of a limit of Neon's free plan, and row 26 until the Render setting in that row is changed. All four are explained in their rows.
 
 ### Secrets and credentials
 
@@ -146,7 +144,7 @@ Each row is answered Yes, No or N/A, with what I checked. The one No (row 14) is
 | 3 | No connection string, key, token or password is hardcoded in source, comments or commented-out code | Yes | Searched `client/src` and `server/`. The API URL comes from `VITE_API_BASE`, and the database URL, admin username and password hash come from `process.env`. The only connection strings are the placeholders in `.env.example`. |
 | 4 | Git history is clean: I searched git log -p for password, secret, api key and postgres:// | Yes | Ran `git log -p --all` and searched for those words plus `neon.tech`, `onrender.com` and `passcode`. Every match is a variable name, a comment or a placeholder such as `user:pass@host`; no real value was ever committed. |
 | 5 | Any credential that was ever committed has been rotated | N/A | Nothing to rotate: row 4 found no credential in the history. |
-| 6 | Production credentials live only in my hosting provider's environment settings | Yes | `DATABASE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` and `CORS_ORIGIN` are set in Render's Environment tab, and `VITE_API_BASE` in Vercel's Environment Variables. None are in the repository. |
+| 6 | Production credentials live only in my hosting provider's environment settings | No | `DATABASE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` and `CORS_ORIGIN` are set in Render's Environment tab, and `VITE_API_BASE` in Vercel's Environment Variables. None are in the repository. Local development intentionally uses the production database, so the `app_user` connection string is also in my git-ignored `server/.env`. |
 
 ### GitHub Actions
 
@@ -157,14 +155,14 @@ Each row is answered Yes, No or N/A, with what I checked. The one No (row 14) is
 | 9 | No workflow step echoes, dumps or debug-prints a secret, and I opened a recent run's log to confirm | N/A | No workflows (see row 7). |
 | 10 | Uploaded build artifacts contain no `.env`, key file or generated config | N/A | No workflows (see row 7). |
 | 11 | Third-party actions are pinned to a commit SHA, not a moveable tag | N/A | No workflows (see row 7). |
-| 12 | Secret scanning and push protection are enabled on the repository | Yes | Turned both on in Settings > Code security. They are free for public repositories. |
+| 12 | Secret scanning and push protection are enabled on the repository | No | The repository is now private, and these features were free only while it was public. |
 
 ### Database
 
 | # | Check | Yes / No / N/A | Evidence |
 | --- | --- | --- | --- |
 | 13 | Every query taking user input uses parameters, never string concatenation | Yes | Every `pool.query` in `server/db/properties.js` and `server/db/inquiries.js` passes values in an array with `$1, $2…`. The listings filter builds its `WHERE` clause only from fixed strings and adds a placeholder for each value; `sort` is only compared, never inserted. |
-| 14 | The database is not open to the whole internet, or is reachable only by the app | No | Neon's free plan cannot restrict connections by IP, so the host is reachable from the internet. Connecting still needs the password, which only Render has, and `db/pool.js` requires SSL. |
+| 14 | The database is not open to the whole internet, or is reachable only by the app | No | Neon's free plan cannot restrict connections by IP, so the host is reachable from the internet. Connecting still needs the password, which is only in Render and my git-ignored local `server/.env`, and `db/pool.js` requires SSL. |
 | 15 | The database user the app connects as has only the permissions it needs | Yes | The API connects to Neon as `app_user`, which only has CONNECT, USAGE on the `public` schema, SELECT/INSERT/UPDATE/DELETE on `properties` and `inquiries`, and use of their `id` sequences. It cannot create, change or drop tables; I run `schema.sql` and migrations separately as the owner role. |
 | 16 | Seed and sample data is invented, not real people's data | Yes | The six sample listings in `server/db/seed.sql` have made-up addresses and towns. The one real listing has only a subdivision-level address and property details, with no owner name, phone number or email. |
 | 17 | Debug, seed and reset routes are removed before going public | Yes | The API has no seed, reset or debug routes (checked every route in `server/routes/`). `/health` returns only `{ status: "ok" }`. `DELETE /inquiries` clears the admin inbox and requires an admin token. |
@@ -183,10 +181,10 @@ Each row is answered Yes, No or N/A, with what I checked. The one No (row 14) is
 
 | # | Check | Yes / No / N/A | Evidence |
 | --- | --- | --- | --- |
-| 23 | Input from the user is validated on the server, not only in the browser | Yes | `routes/inquiries.js` rejects a message without name, email or message, and rejects a `propertyId` that is not a real listing. `routes/properties.js` checks `status` and `category` against allowed lists, and the price filters must be numbers. Text fields do not have length limits yet. |
+| 23 | Input from the user is validated on the server, not only in the browser | Yes | `routes/inquiries.js` rejects a message without name, email or message, and rejects a `propertyId` that is not a real listing. `routes/properties.js` checks `status` and `category` against allowed lists, and the price filters must be numbers. Contact form fields must be text within length limits (5,000 characters for the message), and `POST /inquiries` is limited to 10 requests per IP every 15 minutes. |
 | 24 | User-supplied text is escaped when rendered, so it cannot inject markup or script | Yes | Everything is rendered through React JSX, which escapes text; searched `client/src` and there is no `dangerouslySetInnerHTML` or `innerHTML`. |
 | 25 | Error responses do not expose stack traces, file paths or connection details | Yes | The error handler in `server.js` logs the error on the server and returns only `{ error: "Something went wrong on the server" }`, and unknown routes return `{ error: "Not found" }`. `NODE_ENV=production` is set on Render. |
-| 26 | CORS is not a wildcard on routes that change data | Yes | `server.js` uses `cors({ origin: process.env.CORS_ORIGIN })`, and `CORS_ORIGIN` on Render is set to only my Vercel URL. |
+| 26 | CORS is not a wildcard on routes that change data | No | `server.js` uses `cors({ origin: process.env.CORS_ORIGIN })`, but the live API returned `access-control-allow-origin: *` when checked on 2026-11-03. `CORS_ORIGIN` on Render still has to be set to only my Vercel URL. |
 
 ### Repository and privacy
 
