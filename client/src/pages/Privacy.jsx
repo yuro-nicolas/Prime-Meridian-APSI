@@ -4,18 +4,18 @@ import { Content } from "../components/ui/Content";
 import "./Privacy.css";
 
 /* ---------------------------------------------------------
-   Each [FILL IN: ...] below is hidden on the page, along with its
-   sentence or section, until it's replaced. The contact email comes
-   from siteContent.js. Until it's set, the page sends people to the
-   Contact page instead.
+   Every value marked SAMPLE below is temporary text that shows on the
+   live page until the real detail replaces it. Set one to
+   "[FILL IN: what's missing]" to hide it along with its sentence or
+   section. The contact email comes from siteContent.js.
 
-   Each <Review> note is also hidden, but still needs doing. Search
-   this file for "<Review" to find them.
+   Each <Review> note is hidden on the page, but still needs doing.
+   Search this file for "<Review" to find them.
 ---------------------------------------------------------- */
 const POLICY = {
-  updated: "[FILL IN: date]",
-  retention: '[FILL IN: how long, e.g. "up to 2 years after our last contact"]',
-  responseTime: "[FILL IN: number of days]",
+  updated: "Month 00, 20XX", // SAMPLE
+  retention: "00 months (sample)", // SAMPLE
+  responseTime: "00 days (sample)", // SAMPLE
 };
 
 function Review({ children }) {
@@ -83,7 +83,7 @@ export function Privacy() {
         <p>
           To ask what we hold about you, or to have it corrected or deleted,{" "}
           {hasValue(COMPANY.email)
-            ? <>email us at <Content value={COMPANY.email} /> from the address you contacted us with.</>
+            ? <>email us at <Content value={COMPANY.email} /> from the address you contacted us with, or send us a message through our <Link to="/contact">Contact page</Link>.</>
             : <>send us a message through our <Link to="/contact">Contact page</Link>.</>}
           {hasValue(POLICY.responseTime) && <> We'll respond within <Content value={POLICY.responseTime} />.</>}
         </p>

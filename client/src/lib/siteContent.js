@@ -1,8 +1,11 @@
 /* ---------------------------------------------------------
-   Facts about the business. Anything still marked [FILL IN: ...] is
-   hidden on the site, along with its line, until you replace it here.
-   The broker sections stay hidden until both name and photo are set.
-   Delete a credential instead of filling it in if it doesn't apply.
+   Facts about the business. Every value marked SAMPLE below is
+   temporary text that shows on the live site until the real detail
+   replaces it here.
+
+   To hide a fact instead, set it to "[FILL IN: what's missing]". It
+   then disappears from the site along with its line. Delete a
+   credential instead of filling it in if it doesn't apply.
 ---------------------------------------------------------- */
 // Set to true to see every placeholder highlighted on the site, for
 // checking what's still missing. Keep it false on the live site.
@@ -10,25 +13,26 @@ export const SHOW_PLACEHOLDERS = false;
 
 export const COMPANY = {
   name: "Prime Meridian Realty",
-  established: "[FILL IN: date established]",
-  license: "[FILL IN: license details]",
-  phone: "[FILL IN: phone number]",
-  email: "[FILL IN: contact email]",
-  address: "[FILL IN: office address]",
-  responseTime: "[FILL IN: how quickly you usually reply]",
+  established: "20XX", // SAMPLE,
+  license: "License No. 0000000", // SAMPLE,
+  phone: "0000 000 0000", // SAMPLE. Starting with 0000 keeps it from becoming a call link.,
+  email: "hello@example.com", // SAMPLE,
+  address: "123 Sample Street, Sample City", // SAMPLE,
+  responseTime: "Sample response time", // SAMPLE,
 };
 
 export const BROKER = {
-  name: "[FILL IN: broker's name]",
-  title: "[FILL IN: broker's title]",
-  bio: "[FILL IN: a short bio, in the broker's own words]",
+  name: "Sample Broker Name", // SAMPLE,
+  title: "Sample Title", // SAMPLE,
+  bio: "Sample text. The broker's short bio goes here.", // SAMPLE,
   // Path to a portrait in client/public/images, e.g. "/images/broker.webp".
+  // Until one is set, the broker sections show the PM mark instead.
   photo: null,
   credentials: [
-    "[FILL IN: license number]",
-    "[FILL IN: certifications]",
-    "[FILL IN: professional memberships]",
-    "[FILL IN: years of experience]",
+    "License No. 0000000", // SAMPLE
+    "Sample certification", // SAMPLE
+    "Sample professional membership", // SAMPLE
+    "00 years of experience", // SAMPLE
   ],
 };
 
@@ -41,5 +45,5 @@ export function hasValue(value) {
   return Boolean(value) && (SHOW_PLACEHOLDERS || !isPlaceholder(value));
 }
 
-export const BROKER_READY = SHOW_PLACEHOLDERS || (hasValue(BROKER.name) && Boolean(BROKER.photo));
+export const BROKER_READY = hasValue(BROKER.name);
 export const CREDENTIALS = BROKER.credentials.filter(hasValue);
