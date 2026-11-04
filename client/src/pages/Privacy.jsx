@@ -66,6 +66,12 @@ export function Privacy() {
           <Review>make sure the retention period below also covers the copies in your email inbox</Review>
         </p>
         <p>
+          Our messaging forms use Cloudflare Turnstile to keep out spam. When a form appears,
+          Turnstile checks your browser and receives technical details such as your IP address, under
+          Cloudflare's own privacy policy. It doesn't see what you type into the form.{" "}
+          <Review>check Cloudflare's current Turnstile privacy terms, and whether RA 10173 needs more than this notice</Review>
+        </p>
+        <p>
           When you use the site, these services may also receive technical details such as your IP
           address. We briefly use IP addresses to limit repeated login attempts and messages. Listing
           photos are stored with Cloudinary, which receives these details when your browser loads

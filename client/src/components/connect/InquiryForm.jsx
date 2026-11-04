@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../../lib/api";
+import { useTurnstile } from "../../hooks/useTurnstile";
 import { PHONES } from "../../lib/contact";
 import { MAX_LENGTHS, validateInquiry } from "../../lib/inquiryValidation";
 import "./InquiryForm.css";
@@ -10,6 +11,7 @@ const EMPTY_VALUES = { name: "", email: "", phone: "", message: "" };
 const COUNTER_STARTS_AT = 4500;
 
 function failureMessage(err) {
+  if (err.code === "turnstile") return err.message;
   if (err.status === 429) return "You've sent too many messages. Please try again later.";
   if (!err.status) return "We couldn't reach our server. Please check your connection and try again.";
   if (!PHONES[0]?.href) return "Something went wrong on our end. Please try again.";
@@ -66,6 +68,7 @@ export function InquiryForm({
   const [sending, setSending] = useState(false);
   const [failure, setFailure] = useState(null);
   const [sentTo, setSentTo] = useState(null);
+  const turnstile = useTurnstile();
   const sendingRef = useRef(false);
   const formRef = useRef(null);
   const messageRef = useRef(null);
@@ -136,7 +139,13 @@ export function InquiryForm({
     sendingRef.current = true;
     setSending(true);
     try {
-      await api.createInquiry({ propertyId, ...cleaned, interestedIn, source });
+      let turnstileToken;
+      try {
+        turnstileToken = await turnstile.getToken();
+      } catch {
+        return; // The form is already showing the spam check message.
+      }
+      await api.createInquiry({ propertyId, ...cleaned, interestedIn, source, turnstileToken });
       setValues(EMPTY_VALUES);
       setInterestedIn(interests?.[0] ?? null);
       setTouched({});
@@ -152,6 +161,7 @@ export function InquiryForm({
     } finally {
       sendingRef.current = false;
       setSending(false);
+      if (turnstile.status !== "failed") turnstile.reset();
     }
   }
 
@@ -223,9 +233,21 @@ export function InquiryForm({
         </span>
       </div>
 
+      <div ref={turnstile.containerRef} className="inquiry-form__turnstile" />
+      {turnstile.status === "failed" && (
+        <div className="confirm confirm--error" role="alert">
+          <strong>Our spam check couldn't load.</strong> This often happens with an ad blocker or a
+          strict privacy setting. Please allow challenges.cloudflare.com, then try again. What
+          you've typed is still here.
+          <button type="button" className="btn btn--ghost btn--sm inquiry-form__retry" onClick={turnstile.retry}>
+            Try again
+          </button>
+        </div>
+      )}
+
       {/* Keeps focus in the field on click, so a new error appearing on
           blur can't move the button out from under the pointer. */}
-      <button type="submit" className="btn btn--primary inquiry-form__send" disabled={sending}
+      <button type="submit" className="btn btn--primary inquiry-form__send" disabled={sending || turnstile.status === "failed"}
         aria-busy={sending} onMouseDown={(e) => e.preventDefault()}>
         {sending && <span className="inquiry-form__spinner" aria-hidden="true" />}
         {sending ? "Sending…" : "Send message"}
