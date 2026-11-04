@@ -1,4 +1,4 @@
-import { BROKER, COMPANY } from "../lib/siteContent";
+import { BROKER, BROKER_READY, COMPANY, CREDENTIALS, hasValue } from "../lib/siteContent";
 import { BrokerPortrait } from "../components/home/BrokerPortrait";
 import { ContactCta } from "../components/home/ContactCta";
 import { Services } from "../components/home/Services";
@@ -19,7 +19,9 @@ export function AboutUs() {
           <div className="about-intro__grid">
             <div>
               <h1 className="heading-xl">About Prime Meridian Realty</h1>
-              <p className="about-intro__established">Established <Content value={COMPANY.established} /></p>
+              {hasValue(COMPANY.established) && (
+                <p className="about-intro__established">Established <Content value={COMPANY.established} /></p>
+              )}
               <p className="about-intro__text">
                 Prime Meridian Realty is a real estate professional-services firm providing
                 assistance in property transactions, real estate documentation, title transfer, and
@@ -56,22 +58,26 @@ export function AboutUs() {
         </div>
       </section>
 
-      <section className="about-broker band band--white">
-        <div className="shell">
-          <SectionLabel>Meet the broker</SectionLabel>
-          <div className="about-broker__grid">
-            <BrokerPortrait />
-            <div>
-              <h2 className="heading-xl"><Content value={BROKER.name} /></h2>
-              <p className="about-broker__title"><Content value={BROKER.title} /></p>
-              <p className="about-broker__bio"><Content value={BROKER.bio} /></p>
-              <ul className="about-broker__credentials">
-                {BROKER.credentials.map((c) => <li key={c}><Content value={c} /></li>)}
-              </ul>
+      {BROKER_READY && (
+        <section className="about-broker band band--white">
+          <div className="shell">
+            <SectionLabel>Meet the broker</SectionLabel>
+            <div className="about-broker__grid">
+              <BrokerPortrait />
+              <div>
+                <h2 className="heading-xl"><Content value={BROKER.name} /></h2>
+                {hasValue(BROKER.title) && <p className="about-broker__title"><Content value={BROKER.title} /></p>}
+                {hasValue(BROKER.bio) && <p className="about-broker__bio"><Content value={BROKER.bio} /></p>}
+                {CREDENTIALS.length > 0 && (
+                  <ul className="about-broker__credentials">
+                    {CREDENTIALS.map((c) => <li key={c}><Content value={c} /></li>)}
+                  </ul>
+                )}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <div className="about-cta"><ContactCta /></div>
     </>

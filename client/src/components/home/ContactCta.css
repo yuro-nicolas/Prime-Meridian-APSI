@@ -36,3 +36,6 @@
   .contact-cta { margin: 0 8px; }
   .contact-cta__actions .btn { flex: 1 1 100%; }
 }
+
+/* Keeps the two dark panels apart when no broker section sits between them. */
+.process + .contact-cta { margin-top: var(--section-gap); }

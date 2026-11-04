@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { fmtArea, fmtPrice, propertyLocation, propertyName, parsePhotoUrls, parseFeatures, photoUrl } from "../../lib/api";
 import { PHONE, PHONE_HREF } from "../../lib/contact";
+import { hasValue } from "../../lib/siteContent";
 import { Content } from "../ui/Content";
 import { StatusBadge } from "../ui/StatusBadge";
 import { ConnectModal } from "../connect/ConnectModal";
@@ -162,9 +163,11 @@ export function ListingDetailBody({ property: p, inModal = false }) {
           <button type="button" className="btn btn--primary detail__contact-btn" onClick={() => setShowContact(true)}>
             Contact about this property
           </button>
-          <p className="detail__contact-phone">
-            Or call {PHONE_HREF ? <a href={PHONE_HREF}>{PHONE}</a> : <Content value={PHONE} />}
-          </p>
+          {hasValue(PHONE) && (
+            <p className="detail__contact-phone">
+              Or call {PHONE_HREF ? <a href={PHONE_HREF}>{PHONE}</a> : <Content value={PHONE} />}
+            </p>
+          )}
         </aside>
       </div>
 

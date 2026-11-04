@@ -2,7 +2,7 @@ import { BROKER } from "../../lib/siteContent";
 import { Content } from "../ui/Content";
 import "./BrokerPortrait.css";
 
-/** Atom. The broker's photo, or a marked placeholder until one is set in siteContent.js. */
+/** Atom. The broker's photo, or a marked placeholder when SHOW_PLACEHOLDERS is on. */
 export function BrokerPortrait() {
   return (
     <div className="broker-portrait">

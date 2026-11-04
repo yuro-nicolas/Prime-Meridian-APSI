@@ -30,7 +30,7 @@
 .about-broker__credentials { margin: var(--space-3) 0 0; padding: 0; list-style: none; }
 .about-broker__credentials li { padding: 14px 0; border-top: 1px solid var(--line); }
 
-.about-cta { margin-top: var(--section-gap); }
+.about-broker + .about-cta { margin-top: var(--section-gap); }
 
 @media (max-width: 900px) {
   .about-intro__grid, .about-broker__grid { grid-template-columns: 1fr; gap: var(--space-4); }
