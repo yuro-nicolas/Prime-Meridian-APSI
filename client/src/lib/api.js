@@ -23,6 +23,7 @@ function clearAdminToken() {
 // asks for the password again without leaving the page.
 const SESSION_ENDED = "pm-admin-session-ended";
 const LOGIN_RESTORED = "pm-admin-login-restored";
+const LOGGED_OUT = "pm-admin-logged-out";
 
 function subscribe(eventName, handler) {
   window.addEventListener(eventName, handler);
@@ -30,6 +31,7 @@ function subscribe(eventName, handler) {
 }
 export const onSessionEnded = (handler) => subscribe(SESSION_ENDED, handler);
 export const onLoginRestored = (handler) => subscribe(LOGIN_RESTORED, handler);
+export const onLoggedOut = (handler) => subscribe(LOGGED_OUT, handler);
 export const notifyLoginRestored = () => window.dispatchEvent(new Event(LOGIN_RESTORED));
 
 async function apiRequest(path, options = {}) {
@@ -81,9 +83,28 @@ export const api = {
     setAdminToken(token);
     return token;
   },
-  adminLogout: async () => {
-    try { await apiRequest("/admin/logout", { method: "POST" }); }
-    finally { clearAdminToken(); }
+  // The page leaves straight away, without waiting on the server.
+  adminLogout: () => {
+    const token = getAdminToken();
+    clearAdminToken();
+    window.dispatchEvent(new Event(LOGGED_OUT));
+    return fetch(`${API_BASE}/admin/logout`, { method: "POST", headers: { Authorization: `Bearer ${token}` } }).catch(() => {});
+  },
+  // Whether the login is still valid. If the server can't answer, it
+  // gets the benefit of the doubt, and the pages will find out for
+  // themselves once it can.
+  checkAdminSession: async () => {
+    try {
+      const res = await fetch(`${API_BASE}/admin/session`, {
+        headers: { Authorization: `Bearer ${getAdminToken()}` },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (res.status !== 401) return true;
+      clearAdminToken();
+      return false;
+    } catch {
+      return true;
+    }
   },
 
   // `includePrivate: true` is how the Admin page sees private
@@ -132,6 +153,15 @@ export function fmtPrice(n) {
     currency: "PHP",
     maximumFractionDigits: 0,
   }).format(Number(n));
+}
+
+// Dates in the admin pages, always month/day/year, such as 11/04/2026,
+// whatever language the browser is set to.
+export function fmtDate(value) {
+  return new Intl.DateTimeFormat("en-US", { month: "2-digit", day: "2-digit", year: "numeric" }).format(new Date(value));
+}
+export function fmtDateTime(value) {
+  return new Intl.DateTimeFormat("en-US", { month: "2-digit", day: "2-digit", year: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(value));
 }
 
 // Formats an area such as 1250 as "1,250 sqm". Null if there's no area.
