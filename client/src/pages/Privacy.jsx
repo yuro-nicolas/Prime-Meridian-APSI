@@ -14,7 +14,7 @@ import "./Privacy.css";
 ---------------------------------------------------------- */
 const POLICY = {
   updated: "[FILL IN: date]",
-  retention: '[FILL IN: how long, e.g. "up to 2 years after our last contact"]',
+  retention: "1 year after our last contact, unless it's needed for an ongoing transaction",
   responseTime: "[FILL IN: number of days]",
 };
 
