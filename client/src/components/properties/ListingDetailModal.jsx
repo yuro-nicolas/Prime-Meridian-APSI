@@ -7,14 +7,21 @@ import "./ListingDetailModal.css";
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
- * The popup that opens when a property card is clicked. The
- * /listings/:id page still exists separately for direct links and
- * sharing. `onClose` must be a stable function (useCallback), so this
+ * The popup that opens when a property card is clicked, at the
+ * listing's own URL. A shared link to that URL shows the full page
+ * instead. `onClose` must be a stable function (useCallback), so this
  * Escape listener stays registered ahead of the message form's.
  */
 export function ListingDetailModal({ propertyId, onClose }) {
   const { property, status, error } = useProperty(propertyId);
   const dialogRef = useRef(null);
+
+  useEffect(() => {
+    if (!property) return undefined;
+    const previous = document.title;
+    document.title = `${propertyName(property)} | Prime Meridian Realty`;
+    return () => { document.title = previous; };
+  }, [property]);
 
   // Move focus into the popup, and back to the card when it closes.
   useEffect(() => {

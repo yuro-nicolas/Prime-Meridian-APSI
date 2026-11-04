@@ -1,9 +1,10 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import { Layout } from "./components/layout/Layout";
 import { Home } from "./pages/Home";
 import { Listings } from "./pages/Listings";
 import { ListingDetail } from "./pages/ListingDetail";
+import { ListingPopup } from "./pages/ListingPopup";
 import { AboutUs } from "./pages/AboutUs";
 import { Contact } from "./pages/Contact";
 import { Privacy } from "./pages/Privacy";
@@ -20,10 +21,16 @@ function skipAdminPages(event) {
 }
 
 export default function App() {
+  const location = useLocation();
+  // A card click keeps the page it came from here, so that page stays
+  // on screen, filters and all, with the listing as a popup on top. A
+  // shared /listings/:id link has no such page, so it gets the full one.
+  const openedFrom = location.state?.backgroundLocation;
+
   return (
     <>
     <Analytics mode={import.meta.env.PROD ? "production" : "development"} beforeSend={skipAdminPages} />
-    <Routes>
+    <Routes location={openedFrom || location}>
       {/* Public site — Header (with the hamburger + nav), Footer, and
           the floating "Let's Connect" button all live here. */}
       <Route element={<Layout />}>
@@ -51,6 +58,11 @@ export default function App() {
         </Route>
       </Route>
     </Routes>
+    {openedFrom && (
+      <Routes>
+        <Route path="/listings/:id" element={<ListingPopup />} />
+      </Routes>
+    )}
     </>
   );
 }
