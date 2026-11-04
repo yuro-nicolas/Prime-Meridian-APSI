@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { api, onLoginRestored } from "../../lib/api";
+import { api, fmtDate, fmtDateTime, onLoginRestored } from "../../lib/api";
 import "./AdminMessages.css";
 
 function countOf(n) {
@@ -159,7 +159,7 @@ export function AdminMessages() {
               <button className="inbox-item__open" onClick={() => setOpenMessage(m)}>
                 <div className="inbox-item__top">
                   <span className="inbox-item__name">{m.name}</span>
-                  <span className="inbox-item__date">{new Date(m.created_at).toLocaleDateString()}</span>
+                  <span className="inbox-item__date">{fmtDate(m.created_at)}</span>
                 </div>
                 {m.retention_expired && <span className="inbox-item__expired">Older than 1 year</span>}
                 <p className="inbox-item__preview">{m.message}</p>
@@ -185,7 +185,7 @@ export function AdminMessages() {
 
             <div className="message-modal__top">
               <h3>{openMessage.name}</h3>
-              <span className="inbox-item__date">{new Date(openMessage.created_at).toLocaleString()}</span>
+              <span className="inbox-item__date">{fmtDateTime(openMessage.created_at)}</span>
             </div>
 
             <div className="message-modal__meta">

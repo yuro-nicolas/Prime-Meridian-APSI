@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { login, logout } from "../middleware/adminAuth.js";
+import { login, logout, requireAdmin } from "../middleware/adminAuth.js";
 
 export const adminAuthRouter = Router();
 
@@ -11,6 +11,12 @@ adminAuthRouter.post("/login", (req, res) => {
     return res.status(401).json({ error: result.error });
   }
   res.json({ token: result.token });
+});
+
+// GET /admin/session — lets the admin page check a login is still valid
+// before showing anything. A login ends on every server restart.
+adminAuthRouter.get("/session", requireAdmin, (req, res) => {
+  res.status(204).send();
 });
 
 // POST /admin/logout  (Authorization: Bearer <token>)

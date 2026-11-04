@@ -4,11 +4,6 @@ import "./AdminLayout.css";
 
 
 export function AdminLayout() {
-  async function handleLogout() {
-    await api.adminLogout();
-    window.location.href = "/admin";
-  }
-
   return (
     <div className="admin-shell">
       <header className="admin-bar">
@@ -22,7 +17,7 @@ export function AdminLayout() {
               Messages
             </NavLink>
           </nav>
-          <button className="admin-bar__exit" onClick={handleLogout}>Log out</button>
+          <button className="admin-bar__exit" onClick={() => api.adminLogout()}>Log out</button>
           <a className="admin-bar__exit" href="/">Exit to site</a>
         </div>
       </header>
