@@ -38,6 +38,7 @@ export function ConnectModal({ onClose, propertyContext = null, size = "default"
           interests={propertyContext ? null : INTERESTS}
           placeholder={propertyContext ? `I'd like to know more about ${propertyContext.label}...` : undefined}
           autoFocus
+          source={propertyContext ? "property" : "connect"}
         />
       </div>
     </div>
