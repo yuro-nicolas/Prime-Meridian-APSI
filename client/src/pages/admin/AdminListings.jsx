@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { api } from "../../lib/api";
+import { api, onLoginRestored } from "../../lib/api";
 import { AdminInventory } from "../../components/properties/AdminInventory";
 import { FilterBar } from "../../components/properties/FilterBar";
 import { Button } from "../../components/ui/Button";
@@ -27,6 +27,7 @@ export function AdminListings() {
   }, []);
 
   useEffect(() => { refresh(); }, [refresh]);
+  useEffect(() => onLoginRestored(refresh), [refresh]);
 
   function set(field, value) {
     setFilters((f) => ({ ...f, [field]: value }));

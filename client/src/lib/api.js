@@ -18,6 +18,20 @@ function clearAdminToken() {
   sessionStorage.removeItem(TOKEN_KEY);
 }
 
+// An admin login can end at any time: logins live in the server's memory,
+// so every deploy or restart clears them. AdminGate listens for these and
+// asks for the password again without leaving the page.
+const SESSION_ENDED = "pm-admin-session-ended";
+const LOGIN_RESTORED = "pm-admin-login-restored";
+
+function subscribe(eventName, handler) {
+  window.addEventListener(eventName, handler);
+  return () => window.removeEventListener(eventName, handler);
+}
+export const onSessionEnded = (handler) => subscribe(SESSION_ENDED, handler);
+export const onLoginRestored = (handler) => subscribe(LOGIN_RESTORED, handler);
+export const notifyLoginRestored = () => window.dispatchEvent(new Event(LOGIN_RESTORED));
+
 async function apiRequest(path, options = {}) {
   const token = getAdminToken();
   const res = await fetch(API_BASE + path, {
@@ -36,6 +50,12 @@ async function apiRequest(path, options = {}) {
       if (body.fields) fields = body.fields;
     } catch {
       /* response wasn't JSON — keep the generic message */
+    }
+    // /admin/login's 401 means a wrong password, which is a different thing.
+    if (res.status === 401 && !path.startsWith("/admin/")) {
+      clearAdminToken();
+      window.dispatchEvent(new Event(SESSION_ENDED));
+      message = "Your login has ended. Log in again, then try once more.";
     }
     const err = new Error(message);
     err.status = res.status;

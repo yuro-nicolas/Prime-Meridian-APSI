@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { api } from "../../lib/api";
+import { api, onLoginRestored } from "../../lib/api";
 import "./AdminMessages.css";
 
 export function AdminMessages() {
@@ -20,6 +20,7 @@ export function AdminMessages() {
   }, []);
 
   useEffect(() => { refresh(); }, [refresh]);
+  useEffect(() => onLoginRestored(refresh), [refresh]);
 
   async function handleToggleRead(id, isRead) {
     try {

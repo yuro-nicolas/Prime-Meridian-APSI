@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { api, parsePhotoUrls, photoUrl } from "../../lib/api";
+import { api, onLoginRestored, parsePhotoUrls, photoUrl } from "../../lib/api";
 import { uploadPhoto } from "../../lib/photoUpload";
 import "./PhotoUploader.css";
 
@@ -37,6 +37,9 @@ export function PhotoUploader({ value, onChange, onBusyChange }) {
     latest.current = list;
     onChange(list.join("\n"));
   }
+
+  // A "log in again" message is out of date once that's been done.
+  useEffect(() => onLoginRestored(() => setErrors([])), []);
 
   const busy = uploads.length > 0;
   useEffect(() => {

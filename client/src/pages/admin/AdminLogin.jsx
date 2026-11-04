@@ -2,7 +2,7 @@ import { useState } from "react";
 import { api } from "../../lib/api";
 import "./AdminLogin.css";
 
-export function AdminLogin({ onSuccess }) {
+export function AdminLogin({ onSuccess, sessionEnded = false }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
@@ -23,10 +23,17 @@ export function AdminLogin({ onSuccess }) {
   }
 
   return (
-    <div className="admin-login">
+    <div
+      className={`admin-login ${sessionEnded ? "admin-login--again" : ""}`}
+      {...(sessionEnded ? { role: "dialog", "aria-modal": true, "aria-labelledby": "admin-login-title" } : {})}
+    >
       <form className="admin-login__card" onSubmit={handleSubmit}>
-        <h2>Admin Login</h2>
-        <p className="admin-login__hint">Prime Meridian Realty — staff only.</p>
+        <h2 id="admin-login-title">{sessionEnded ? "Please log in again" : "Admin Login"}</h2>
+        <p className="admin-login__hint">
+          {sessionEnded
+            ? "Your login has ended, which can happen when the site updates. Anything you've typed on this page is still here."
+            : "Prime Meridian Realty — staff only."}
+        </p>
 
         <div className="form-field">
           <label htmlFor="al-username">Username</label>
@@ -54,6 +61,7 @@ export function AdminLogin({ onSuccess }) {
         <button type="submit" className="btn btn--primary" disabled={submitting}>
           {submitting ? "Signing in…" : "Sign in"}
         </button>
+        {sessionEnded && <a className="admin-login__exit" href="/">Exit to site</a>}
       </form>
     </div>
   );
