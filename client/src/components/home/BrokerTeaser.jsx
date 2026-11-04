@@ -21,7 +21,7 @@ export function BrokerTeaser() {
           <div>
             <h2 className="heading-xl"><Content value={BROKER.name} /></h2>
             {hasValue(BROKER.title) && <p className="broker-teaser__title"><Content value={BROKER.title} /></p>}
-            {hasValue(BROKER.bio) && <p className="broker-teaser__bio"><Content value={BROKER.bio} /></p>}
+            {hasValue(BROKER.bio[0]) && <p className="broker-teaser__bio"><Content value={BROKER.bio[0]} /></p>}
             <Button to="/about-us" variant="ghost">More about us</Button>
           </div>
         </div>

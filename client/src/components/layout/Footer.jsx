@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 import { COMPANY, hasValue } from "../../lib/siteContent";
-import { PHONE, PHONE_HREF } from "../../lib/contact";
+import { EMAILS, PHONES } from "../../lib/contact";
 import { Content } from "../ui/Content";
 import "./Footer.css";
 
 /** Organism. Shared footer, identical on every page. */
 export function Footer() {
-  const showContact = [PHONE, COMPANY.email, COMPANY.address].some(hasValue);
+  const showContact = PHONES.length > 0 || EMAILS.length > 0 || hasValue(COMPANY.address);
 
   return (
     <footer className="site-footer" data-footer-boundary>
@@ -32,8 +32,8 @@ export function Footer() {
           <div>
             <h2 className="site-footer__heading">Get in touch</h2>
             <ul className="site-footer__links">
-              {hasValue(PHONE) && <li>{PHONE_HREF ? <a href={PHONE_HREF}>{PHONE}</a> : <Content value={PHONE} />}</li>}
-              {hasValue(COMPANY.email) && <li><Content value={COMPANY.email} /></li>}
+              {PHONES.map(({ number, href }) => <li key={number}>{href ? <a href={href}>{number}</a> : <Content value={number} />}</li>)}
+              {EMAILS.map(({ address, href }) => <li key={address}>{href ? <a href={href}>{address}</a> : <Content value={address} />}</li>)}
               {hasValue(COMPANY.address) && <li><Content value={COMPANY.address} /></li>}
             </ul>
           </div>

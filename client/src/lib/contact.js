@@ -1,7 +1,17 @@
-import { COMPANY, isPlaceholder } from "./siteContent";
+import { COMPANY, hasValue, isPlaceholder } from "./siteContent";
 
-// The firm's public phone number, shown in the footer and on the
-// Contact page. Change it in siteContent.js and every page updates.
-export const PHONE = COMPANY.phone;
-// No call link, and no "call us" in error messages, until the number is real.
-export const PHONE_HREF = isPlaceholder(PHONE) || PHONE.startsWith("0000") ? null : `tel:${PHONE.replace(/[^\d+]/g, "")}`;
+function telLink(number) {
+  const digits = number.replace(/\D/g, "");
+  return `tel:${digits.startsWith("0") ? `+63${digits.slice(1)}` : `+${digits}`}`;
+}
+
+// The firm's public phone numbers and emails, shown across the site.
+// Change them in siteContent.js and every page updates.
+export const PHONES = COMPANY.phones.filter(hasValue).map((number) => ({
+  number,
+  href: isPlaceholder(number) ? null : telLink(number),
+}));
+export const EMAILS = COMPANY.emails.filter(hasValue).map((address) => ({
+  address,
+  href: isPlaceholder(address) ? null : `mailto:${address}`,
+}));

@@ -26,7 +26,8 @@
 .contact-details__list > div { padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, 0.2); }
 .contact-details__list dt { font-size: 0.9375rem; }
 .contact-details__list dd { margin: 2px 0 0; font-weight: 600; color: var(--on-dark); }
-.contact-details__list a { color: inherit; }
+.contact-details__list a { color: inherit; overflow-wrap: anywhere; }
+.contact-details__line { display: block; }
 .contact-details__list a:focus-visible { outline-color: var(--on-dark); }
 .contact-details__note { margin-top: var(--space-2); }
 .contact-details__note strong { color: var(--on-dark); }

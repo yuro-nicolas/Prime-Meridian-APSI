@@ -1,21 +1,21 @@
 import { Link } from "react-router-dom";
-import { COMPANY, hasValue, SHOW_PLACEHOLDERS } from "../lib/siteContent";
+import { EMAILS } from "../lib/contact";
+import { hasValue, SHOW_PLACEHOLDERS } from "../lib/siteContent";
 import { Content } from "../components/ui/Content";
 import "./Privacy.css";
 
 /* ---------------------------------------------------------
-   Every value marked SAMPLE below is temporary text that shows on the
-   live page until the real detail replaces it. Set one to
-   "[FILL IN: what's missing]" to hide it along with its sentence or
-   section. The contact email comes from siteContent.js.
+   Each [FILL IN: ...] below is hidden on the page, along with its
+   sentence or section, until it's replaced. The contact email is the
+   first one in siteContent.js.
 
    Each <Review> note is hidden on the page, but still needs doing.
    Search this file for "<Review" to find them.
 ---------------------------------------------------------- */
 const POLICY = {
-  updated: "Month 00, 20XX", // SAMPLE
-  retention: "00 months (sample)", // SAMPLE
-  responseTime: "00 days (sample)", // SAMPLE
+  updated: "[FILL IN: date]",
+  retention: '[FILL IN: how long, e.g. "up to 2 years after our last contact"]',
+  responseTime: "[FILL IN: number of days]",
 };
 
 function Review({ children }) {
@@ -82,8 +82,8 @@ export function Privacy() {
         <h3>Asking us to delete your data</h3>
         <p>
           To ask what we hold about you, or to have it corrected or deleted,{" "}
-          {hasValue(COMPANY.email)
-            ? <>email us at <Content value={COMPANY.email} /> from the address you contacted us with, or send us a message through our <Link to="/contact">Contact page</Link>.</>
+          {EMAILS[0]
+            ? <>email us at <a href={EMAILS[0].href}>{EMAILS[0].address}</a> from the address you contacted us with, or send us a message through our <Link to="/contact">Contact page</Link>.</>
             : <>send us a message through our <Link to="/contact">Contact page</Link>.</>}
           {hasValue(POLICY.responseTime) && <> We'll respond within <Content value={POLICY.responseTime} />.</>}
         </p>
