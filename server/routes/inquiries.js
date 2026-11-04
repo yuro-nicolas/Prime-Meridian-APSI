@@ -5,6 +5,7 @@ import { requireAdmin } from "../middleware/adminAuth.js";
 import { rateLimit } from "../middleware/rateLimit.js";
 import { validateInquiry } from "../lib/inquiryValidation.js";
 import { sendInquiryAlert } from "../lib/inquiryEmail.js";
+import { checkTurnstile } from "../lib/turnstile.js";
 
 export const inquiriesRouter = Router();
 
@@ -20,7 +21,7 @@ function isValidPropertyId(value) {
   return Number.isInteger(value) && value > 0 && value <= MAX_POSTGRES_INTEGER;
 }
 
-// POST /inquiries  { propertyId, name, email, phone, interestedIn, message, source }
+// POST /inquiries  { propertyId, name, email, phone, interestedIn, message, source, turnstileToken }
 // Public — anyone visiting the site needs to be able to send a message.
 inquiriesRouter.post("/", inquiryLimit, async (req, res, next) => {
   try {
@@ -35,6 +36,23 @@ inquiriesRouter.post("/", inquiryLimit, async (req, res, next) => {
       property = isValidPropertyId(propertyId) ? await Properties.getById(propertyId) : null;
       if (!property) return res.status(400).json({ error: "propertyId does not match a known property" });
     }
+
+    // Last, because a token only works once: a message with a typing
+    // mistake shouldn't use it up.
+    const turnstile = await checkTurnstile(body.turnstileToken, req.ip);
+    if (turnstile === "rejected") {
+      return res.status(400).json({
+        code: "turnstile",
+        error: "We couldn't confirm you're a person. Please try sending your message again.",
+      });
+    }
+    if (turnstile === "unavailable") {
+      return res.status(503).json({
+        code: "turnstile",
+        error: "Our spam check isn't responding right now. Please try again in a few minutes.",
+      });
+    }
+
     const created = await Inquiries.create({ propertyId, ...values });
     res.status(201).json(created);
     // After the reply on purpose: the message is saved and the visitor

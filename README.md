@@ -61,8 +61,10 @@ None of these are committed. Copy each `.env.example` to `.env` and fill it in l
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | server | listing photo uploads, from Cloudinary's Settings, API Keys. The secret stays on the server. Without them, photos can only be added by link |
 | `RESEND_API_KEY`, `INQUIRY_ALERT_EMAIL` | server | email alerts for new messages, through Resend. Without them, messages are still saved but no email is sent |
 | `RESEND_FROM` | server | optional sender for alerts. Defaults to Resend's shared sender, which only delivers to the address on the Resend account |
+| `TURNSTILE_SECRET_KEY` | server | Cloudflare Turnstile secret. With it set, messages need a valid spam check token |
 | `NODE_ENV` | server | `development` locally, `production` on Render |
 | `PORT` | server | port for the API. Local only; Render sets it itself |
+| `VITE_TURNSTILE_SITE_KEY` | client | Cloudflare Turnstile site key. Public by design. Without it, the forms load no spam check |
 | `VITE_API_BASE` | client | URL of the API, no trailing slash. Built into the JavaScript, so never put a secret here |
 
 `.env` is ignored by `.gitignore`. Production values are set in the Render and Vercel dashboards. Local development intentionally uses the production Neon database, so the local `server/.env` also holds its `app_user` connection string. **Never commit passwords, database credentials or other secrets to GitHub.**
@@ -94,7 +96,7 @@ Example:
 ## Deploying
 
 - **Database (Neon):** create a project, then run `schema.sql` and `seed.sql` in the SQL editor. Copy the connection string.
-- **API (Render):** new Web Service from this repository. Root directory `server`, build command `npm install`, start command `node server.js`. Set `DATABASE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `CORS_ORIGIN` (the Vercel URL, no trailing slash), the three `CLOUDINARY_` values, `RESEND_API_KEY`, `INQUIRY_ALERT_EMAIL` and `NODE_ENV=production` in the Environment tab.
+- **API (Render):** new Web Service from this repository. Root directory `server`, build command `npm install`, start command `node server.js`. Set `DATABASE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `CORS_ORIGIN` (the Vercel URL, no trailing slash), the three `CLOUDINARY_` values, `RESEND_API_KEY`, `INQUIRY_ALERT_EMAIL`, `TURNSTILE_SECRET_KEY` and `NODE_ENV=production` in the Environment tab.
 - **Client (Vercel):** import this repository. Root directory `client`, framework preset Vite. Set `VITE_API_BASE` to the Render URL, then redeploy. `client/vercel.json` sends every path to `index.html` so page refreshes work.
 
 There is no GitHub Actions workflow: Vercel and Render deploy straight from the repository. Render's free tier sleeps when idle, so the first request after a while can take up to a minute.

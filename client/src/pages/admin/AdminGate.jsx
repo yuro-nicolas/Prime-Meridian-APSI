@@ -21,10 +21,17 @@ export function AdminGate() {
     });
   }), []);
 
+  // Runs after the page underneath stops being inert, because an inert
+  // element can't take focus.
+  useEffect(() => {
+    if (sessionEnded || !focusedBefore.current) return;
+    focusedBefore.current.focus?.();
+    focusedBefore.current = null;
+  }, [sessionEnded]);
+
   function handleLoggedInAgain() {
     setSessionEnded(false);
     notifyLoginRestored();
-    requestAnimationFrame(() => focusedBefore.current?.focus?.());
   }
 
   if (!loggedIn) {

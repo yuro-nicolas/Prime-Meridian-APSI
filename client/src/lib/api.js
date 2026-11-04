@@ -44,10 +44,12 @@ async function apiRequest(path, options = {}) {
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
     let fields = null;
+    let code = null;
     try {
       const body = await res.json();
       if (body.error) message = body.error;
       if (body.fields) fields = body.fields;
+      if (body.code) code = body.code;
     } catch {
       /* response wasn't JSON — keep the generic message */
     }
@@ -60,6 +62,7 @@ async function apiRequest(path, options = {}) {
     const err = new Error(message);
     err.status = res.status;
     err.fields = fields;
+    err.code = code;
     throw err;
   }
   if (res.status === 204) return null;
