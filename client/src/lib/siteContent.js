@@ -9,7 +9,7 @@ export const SHOW_PLACEHOLDERS = false;
 export const COMPANY = {
   name: "Prime Meridian Realty",
   established: "July 28, 2015",
-  license: "[FILL IN: license details]",
+  license: "[FILL IN: PRC license number]",
   phones: ["0915-901-5498", "0921-785-5494"],
   // The first one is also the contact address on the Privacy Policy.
   emails: ["fsnprimemeridian@gmail.com", "broker.mediator@gmail.com"],
@@ -19,11 +19,11 @@ export const COMPANY = {
 
 export const BROKER = {
   name: "Froilan S. Nicolas",
-  title: "Proprietor",
+  title: "Proprietor & Licensed Real Estate Broker",
   // Each entry is a paragraph. The Home page shows only the first.
   bio: [
     "Froilan Sampaga Nicolas is the proprietor of Prime Meridian Realty and a licensed Real Estate Broker, Environmental Planner, Professional Teacher, and accredited mediator.",
-    "He is a CAM-ADR Mediator with the Philippine Mediation Unit, accredited by the Supreme Court of the Philippines (2016–present), and a Level 2 ADR Practitioner accredited by the Department of Justice – Office for Alternative Dispute Resolution (DOJ–OADR).",
+    "He is a CAM-ADR Mediator with the Philippine Mediation Center, accredited by the Supreme Court of the Philippines (2016–present), and a Level 2 ADR Practitioner accredited by the Department of Justice – Office for Alternative Dispute Resolution (DOJ–OADR).",
     "His professional experience encompasses real estate practice, alternative dispute resolution, mediation, education, training, and stakeholder engagement.",
     "He has served as a DOJ–OADR Resource Speaker on KP ADR Mediation, including an engagement in Vigan City, equipping barangay officials and practitioners with applied mediation skills.",
     "His leadership experience includes serving as Executive Director of a special task force under the Clark Development Corporation, handling multi-sector negotiations involving government agencies, communities, and private stakeholders.",
@@ -36,7 +36,7 @@ export const BROKER = {
     "Licensed Real Estate Broker",
     "Environmental Planner",
     "Professional Teacher",
-    "CAM-ADR Accredited Mediator — Philippine Mediation Division",
+    "CAM-ADR Mediator — Philippine Mediation Center, accredited by the Supreme Court of the Philippines (2016–present)",
     "Level 2 ADR Practitioner — DOJ–OADR",
   ],
 };
