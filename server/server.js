@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import { propertiesRouter } from "./routes/properties.js";
 import { inquiriesRouter } from "./routes/inquiries.js";
 import { adminAuthRouter } from "./routes/adminAuth.js";
+import { uploadsRouter } from "./routes/uploads.js";
 
 dotenv.config();
 
@@ -46,6 +47,7 @@ app.get("/health", (req, res) => res.json({ status: "ok" }));
 app.use("/properties", propertiesRouter);
 app.use("/inquiries", inquiriesRouter);
 app.use("/admin", adminAuthRouter);
+app.use("/uploads", uploadsRouter);
 
 // 404 for anything else
 app.use((req, res) => {

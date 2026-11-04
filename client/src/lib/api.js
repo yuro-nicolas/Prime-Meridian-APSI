@@ -75,6 +75,8 @@ export const api = {
   },
   getProperty: (id, { includePrivate = false } = {}) =>
     apiRequest(`/properties/${id}${includePrivate ? "?admin=1" : ""}`),
+  getUploadSignature: () => apiRequest("/uploads/signature", { method: "POST" }),
+  deleteUnsavedPhoto: (url) => apiRequest("/uploads", { method: "DELETE", body: JSON.stringify({ url }) }),
   createProperty: (data) => apiRequest("/properties", { method: "POST", body: JSON.stringify(data) }),
   updateProperty: (id, data) => apiRequest(`/properties/${id}`, { method: "PUT", body: JSON.stringify(data) }),
   deleteProperty: (id) => apiRequest(`/properties/${id}`, { method: "DELETE" }),
@@ -118,6 +120,12 @@ export function fmtArea(n) {
 export function parsePhotoUrls(raw) {
   if (!raw) return [];
   return raw.split("\n").map((s) => s.trim()).filter(Boolean);
+}
+
+// A Cloudinary photo at the size it's shown, in the lightest format the
+// visitor's browser supports. Any other link is returned unchanged.
+export function photoUrl(url, width) {
+  return url.replace(/^https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\//, (base) => `${base}f_auto,q_auto,c_limit,w_${width}/`);
 }
 
 // Splits a comma-separated "other features" string into an array of tags.
