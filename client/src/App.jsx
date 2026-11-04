@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import { Layout } from "./components/layout/Layout";
 import { Home } from "./pages/Home";
 import { Listings } from "./pages/Listings";
@@ -13,8 +14,15 @@ import { AdminListings } from "./pages/admin/AdminListings";
 import { AdminListingEditor } from "./pages/admin/AdminListingEditor";
 import { AdminMessages } from "./pages/admin/AdminMessages";
 
+// The admin pages stay out of the visitor statistics.
+function skipAdminPages(event) {
+  return /^\/admin(\/|$)/.test(new URL(event.url).pathname) ? null : event;
+}
+
 export default function App() {
   return (
+    <>
+    <Analytics mode={import.meta.env.PROD ? "production" : "development"} beforeSend={skipAdminPages} />
     <Routes>
       {/* Public site — Header (with the hamburger + nav), Footer, and
           the floating "Let's Connect" button all live here. */}
@@ -43,5 +51,6 @@ export default function App() {
         </Route>
       </Route>
     </Routes>
+    </>
   );
 }

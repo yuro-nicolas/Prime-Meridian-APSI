@@ -67,7 +67,7 @@ None of these are committed. Copy each `.env.example` to `.env` and fill it in l
 | `VITE_TURNSTILE_SITE_KEY` | client | Cloudflare Turnstile site key. Public by design. Without it, the forms load no spam check |
 | `VITE_API_BASE` | client | URL of the API, no trailing slash. Built into the JavaScript, so never put a secret here |
 
-`.env` is ignored by `.gitignore`. Production values are set in the Render and Vercel dashboards. Local development intentionally uses the production Neon database, so the local `server/.env` also holds its `app_user` connection string. **Never commit passwords, database credentials or other secrets to GitHub.**
+`.env` is ignored by `.gitignore`. Production values are set in the Render and Vercel dashboards. Visitor statistics use Vercel Web Analytics, which is turned on in the Vercel project and needs no key. Local development intentionally uses the production Neon database, so the local `server/.env` also holds its `app_user` connection string. **Never commit passwords, database credentials or other secrets to GitHub.**
 
 ## API
 
