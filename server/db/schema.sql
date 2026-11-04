@@ -46,5 +46,6 @@ CREATE TABLE IF NOT EXISTS inquiries (
   interested_in TEXT,
   message TEXT NOT NULL,
   is_read BOOLEAN NOT NULL DEFAULT false,
+  keep BOOLEAN NOT NULL DEFAULT false,
   created_at TIMESTAMP NOT NULL DEFAULT NOW()
 );

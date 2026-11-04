@@ -101,3 +101,45 @@
   .inbox-item { flex-direction: column; align-items: stretch; }
   .inbox-item__actions { padding: 0 12px 12px; }
 }
+
+/* Retention: messages older than 1 year that aren't marked Keep. */
+.retention-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  background: #FBEAEA;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-s);
+}
+.retention-banner__delete { background: var(--danger); }
+.retention-banner__delete:hover { background: #7E1F1F; }
+.retention-notice {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: var(--tint);
+  border-radius: var(--radius-s);
+}
+.inbox-item.is-expired { background: #FBEAEA; border-color: var(--danger); }
+.inbox-item__expired {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 10px;
+  background: var(--danger);
+  border-radius: var(--radius-pill);
+  color: var(--on-dark);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.keep-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.keep-toggle input { width: 18px; height: 18px; flex-shrink: 0; }

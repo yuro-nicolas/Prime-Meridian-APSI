@@ -106,6 +106,8 @@ export const api = {
   createInquiry: (data) => apiRequest("/inquiries", { method: "POST", body: JSON.stringify(data) }),
   listInquiries: () => apiRequest("/inquiries"),
   markInquiryRead: (id, isRead = true) => apiRequest(`/inquiries/${id}`, { method: "PATCH", body: JSON.stringify({ isRead }) }),
+  setInquiryKeep: (id, keep) => apiRequest(`/inquiries/${id}/keep`, { method: "PATCH", body: JSON.stringify({ keep }) }),
+  deleteExpiredInquiries: (ids) => apiRequest("/inquiries/expired", { method: "DELETE", body: JSON.stringify({ ids }) }),
   deleteInquiry: (id) => apiRequest(`/inquiries/${id}`, { method: "DELETE" }),
   deleteAllInquiries: (status) => apiRequest(`/inquiries?status=${status}`, { method: "DELETE" }),
 };

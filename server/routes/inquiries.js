@@ -17,7 +17,7 @@ const inquiryLimit = rateLimit({
 
 const MAX_POSTGRES_INTEGER = 2147483647;
 
-function isValidPropertyId(value) {
+function isValidId(value) {
   return Number.isInteger(value) && value > 0 && value <= MAX_POSTGRES_INTEGER;
 }
 
@@ -33,7 +33,7 @@ inquiriesRouter.post("/", inquiryLimit, async (req, res, next) => {
     const propertyId = body.propertyId ?? null;
     let property = null;
     if (propertyId !== null) {
-      property = isValidPropertyId(propertyId) ? await Properties.getById(propertyId) : null;
+      property = isValidId(propertyId) ? await Properties.getById(propertyId) : null;
       if (!property) return res.status(400).json({ error: "propertyId does not match a known property" });
     }
 
@@ -73,17 +73,31 @@ inquiriesRouter.get("/", requireAdmin, async (req, res, next) => {
   }
 });
 
+// DELETE /inquiries/expired  { ids } — admin only. Runs only from the
+// admin's click. Nothing on the server deletes messages by itself.
+inquiriesRouter.delete("/expired", requireAdmin, async (req, res, next) => {
+  try {
+    const ids = req.body?.ids;
+    if (!Array.isArray(ids) || ids.length === 0 || ids.length > 1000 || !ids.every(isValidId)) {
+      return res.status(400).json({ error: "ids must be a list of message ids" });
+    }
+    res.json({ deleted: await Inquiries.removeExpired(ids) });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // DELETE /inquiries?status=read|unread — admin only. Deletes every
 // read message or every unread message, never both, so clearing the
-// Read tab can't wipe messages that haven't been looked at yet.
+// Read tab can't wipe messages that haven't been looked at yet. Messages
+// marked Keep are skipped, and the reply says how many.
 inquiriesRouter.delete("/", requireAdmin, async (req, res, next) => {
   const { status } = req.query;
   if (status !== "read" && status !== "unread") {
     return res.status(400).json({ error: 'status must be "read" or "unread"' });
   }
   try {
-    const deleted = await Inquiries.removeAllByReadState(status === "read");
-    res.json({ deleted });
+    res.json(await Inquiries.removeAllByReadState(status === "read"));
   } catch (err) {
     next(err);
   }
@@ -93,6 +107,21 @@ inquiriesRouter.delete("/", requireAdmin, async (req, res, next) => {
 inquiriesRouter.patch("/:id", requireAdmin, async (req, res, next) => {
   try {
     const updated = await Inquiries.setRead(req.params.id, req.body.isRead !== false);
+    if (!updated) return res.status(404).json({ error: "Message not found" });
+    res.json(updated);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// PATCH /inquiries/:id/keep  { keep } — admin only
+inquiriesRouter.patch("/:id/keep", requireAdmin, async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    if (!isValidId(id) || typeof req.body?.keep !== "boolean") {
+      return res.status(400).json({ error: "keep must be true or false" });
+    }
+    const updated = await Inquiries.setKeep(id, req.body.keep);
     if (!updated) return res.status(404).json({ error: "Message not found" });
     res.json(updated);
   } catch (err) {
