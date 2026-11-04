@@ -57,6 +57,7 @@ export function InquiryForm({
   interests = null,
   placeholder = "How can we help?",
   autoFocus = false,
+  source = "contact",
 }) {
   const [values, setValues] = useState(EMPTY_VALUES);
   const [interestedIn, setInterestedIn] = useState(interests?.[0] ?? null);
@@ -135,7 +136,7 @@ export function InquiryForm({
     sendingRef.current = true;
     setSending(true);
     try {
-      await api.createInquiry({ propertyId, ...cleaned, interestedIn });
+      await api.createInquiry({ propertyId, ...cleaned, interestedIn, source });
       setValues(EMPTY_VALUES);
       setInterestedIn(interests?.[0] ?? null);
       setTouched({});

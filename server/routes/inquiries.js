@@ -4,6 +4,7 @@ import * as Properties from "../db/properties.js";
 import { requireAdmin } from "../middleware/adminAuth.js";
 import { rateLimit } from "../middleware/rateLimit.js";
 import { validateInquiry } from "../lib/inquiryValidation.js";
+import { sendInquiryAlert } from "../lib/inquiryEmail.js";
 
 export const inquiriesRouter = Router();
 
@@ -19,7 +20,7 @@ function isValidPropertyId(value) {
   return Number.isInteger(value) && value > 0 && value <= MAX_POSTGRES_INTEGER;
 }
 
-// POST /inquiries  { propertyId, name, email, phone, interestedIn, message }
+// POST /inquiries  { propertyId, name, email, phone, interestedIn, message, source }
 // Public — anyone visiting the site needs to be able to send a message.
 inquiriesRouter.post("/", inquiryLimit, async (req, res, next) => {
   try {
@@ -29,12 +30,16 @@ inquiriesRouter.post("/", inquiryLimit, async (req, res, next) => {
     if (firstError) return res.status(400).json({ error: firstError, fields: errors });
 
     const propertyId = body.propertyId ?? null;
+    let property = null;
     if (propertyId !== null) {
-      const property = isValidPropertyId(propertyId) ? await Properties.getById(propertyId) : null;
+      property = isValidPropertyId(propertyId) ? await Properties.getById(propertyId) : null;
       if (!property) return res.status(400).json({ error: "propertyId does not match a known property" });
     }
     const created = await Inquiries.create({ propertyId, ...values });
     res.status(201).json(created);
+    // After the reply on purpose: the message is saved and the visitor
+    // has their answer, so a slow or failed email can't affect either.
+    sendInquiryAlert({ inquiry: created, source: body.source, property });
   } catch (err) {
     next(err);
   }

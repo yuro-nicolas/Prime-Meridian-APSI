@@ -14,7 +14,7 @@ import "./Privacy.css";
 ---------------------------------------------------------- */
 const POLICY = {
   updated: "[FILL IN: date]",
-  retention: '[FILL IN: how long, e.g. "up to 2 years after our last contact"]',
+  retention: "1 year after our last contact, unless it's needed for an ongoing transaction",
   responseTime: "[FILL IN: number of days]",
 };
 
@@ -59,8 +59,11 @@ export function Privacy() {
         <p>
           We don't share your details with anyone. Your message can only be read through our
           password-protected admin page. The companies that run this website store and transmit it
-          for us as part of that service: Vercel (website), Render (server) and Neon (database).{" "}
+          for us as part of that service: Vercel (website), Render (server) and Neon (database).
+          Resend delivers a copy of each message to us by email, so it also passes through Resend
+          and is kept in our email inbox.{" "}
           <Review>confirm this matches who actually sees messages and how you handle them</Review>
+          <Review>make sure the retention period below also covers the copies in your email inbox</Review>
         </p>
         <p>
           When you use the site, these services may also receive technical details such as your IP
