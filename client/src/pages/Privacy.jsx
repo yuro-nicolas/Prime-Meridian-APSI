@@ -46,7 +46,10 @@ export function Privacy() {
         </ul>
         <p>
           You don't need an account to browse this site or to contact us, and we don't use
-          advertising or analytics trackers.
+          advertising trackers. We do keep privacy-friendly visitor statistics through Vercel Web
+          Analytics, such as which pages get the most views. It doesn't use cookies, and we can't
+          use it to identify you.{" "}
+          <Review>check this against Vercel's current Web Analytics privacy terms</Review>
         </p>
 
         <h3>Why we collect it</h3>

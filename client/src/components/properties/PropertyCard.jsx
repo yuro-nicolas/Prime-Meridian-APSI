@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { fmtArea, fmtPrice, propertyLocation, propertyName, parsePhotoUrls, photoUrl } from "../../lib/api";
 import { HouseIllustration } from "../ui/HouseIllustration";
 import { StatusBadge } from "../ui/StatusBadge";
@@ -10,12 +10,13 @@ function plural(count, word) {
 
 /**
  * Molecule. One property, rendered identically wherever it appears
- * (Home's featured listings, the Listings grid). A plain click calls
- * `onView`, which opens the popup. The card stays a real link to the
- * property's own page, so opening it in a new tab still works. Details
- * a listing doesn't have are left out rather than shown empty.
+ * (Home's featured listings, the Listings grid). A click opens the
+ * listing as a popup at its own URL (see App). Opening it in a new tab
+ * goes to the full page. Details a listing doesn't have are left out
+ * rather than shown empty.
  */
-export function PropertyCard({ property: p, onView }) {
+export function PropertyCard({ property: p }) {
+  const currentPage = useLocation();
   const photos = parsePhotoUrls(p.photo_urls);
   const price = fmtPrice(p.price);
   const name = propertyName(p);
@@ -27,14 +28,8 @@ export function PropertyCard({ property: p, onView }) {
     fmtArea(p.floor_area_sqm) || fmtArea(p.lot_area_sqm),
   ].filter(Boolean);
 
-  function handleClick(e) {
-    if (!onView || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    onView(p.id);
-  }
-
   return (
-    <Link to={`/listings/${p.id}`} className="card" onClick={handleClick}>
+    <Link to={`/listings/${p.id}`} state={{ backgroundLocation: currentPage }} className="card">
       <div className="card__figure">
         {photos[0]
           ? <img src={photoUrl(photos[0], 800)} alt="" loading="lazy" decoding="async" width="800" height="600" />
