@@ -107,7 +107,7 @@ There is no GitHub Actions workflow: Vercel and Render deploy straight from the 
         components/             layout, home sections, property cards and forms, UI
         hooks/                  data fetching and scroll/route helpers
         lib/api.js              every call to the API goes through here
-        lib/siteContent.js      business facts; anything marked [FILL IN: ...] shows highlighted on the site
+        lib/siteContent.js      business facts; anything marked [FILL IN: ...] stays hidden on the site until it's replaced
         lib/inquiryValidation.js  messaging form rules, identical to the copy in server/lib
         styles/                 design tokens and base styles
       .env.example              placeholder values only

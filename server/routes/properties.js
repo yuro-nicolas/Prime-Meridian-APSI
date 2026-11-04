@@ -30,9 +30,17 @@ function wantsPrivate(req) {
   return req.query.admin === "1" && isAdminRequest(req);
 }
 
+// An admin page sent a login that's no longer valid. Answering with
+// only the public listings would make private ones seem to vanish, so
+// it's told to log in again. Visitors send no login, so this skips them.
+function hasExpiredLogin(req) {
+  return req.query.admin === "1" && Boolean(req.headers.authorization) && !isAdminRequest(req);
+}
+
 // GET /properties?status=For+Sale&category=Residential&minPrice=1000000&maxPrice=6000000&sort=asc&admin=1
 propertiesRouter.get("/", async (req, res, next) => {
   try {
+    if (hasExpiredLogin(req)) return res.status(401).json({ error: "Admin login required" });
     const { status, sort, category, minPrice, maxPrice } = req.query;
     const properties = await Properties.getAll({
       status, sort, category, minPrice, maxPrice,
@@ -47,6 +55,7 @@ propertiesRouter.get("/", async (req, res, next) => {
 // GET /properties/:id?admin=1
 propertiesRouter.get("/:id", async (req, res, next) => {
   try {
+    if (hasExpiredLogin(req)) return res.status(401).json({ error: "Admin login required" });
     const property = await Properties.getById(req.params.id, { includePrivate: wantsPrivate(req) });
     if (!property) return res.status(404).json({ error: "Property not found" });
     res.json(property);

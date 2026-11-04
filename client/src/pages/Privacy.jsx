@@ -1,14 +1,25 @@
+import { Link } from "react-router-dom";
+import { COMPANY, hasValue, SHOW_PLACEHOLDERS } from "../lib/siteContent";
+import { Content } from "../components/ui/Content";
 import "./Privacy.css";
 
 /* ---------------------------------------------------------
-   BEFORE THIS PAGE GOES LIVE: replace every <Fill> and <Review> below.
-   Each one shows as a highlighted note on the page until it's removed.
-   Search this file for "<Fill" and "<Review" to find them all.
+   Each [FILL IN: ...] below is hidden on the page, along with its
+   sentence or section, until it's replaced. The contact email comes
+   from siteContent.js. Until it's set, the page sends people to the
+   Contact page instead.
+
+   Each <Review> note is also hidden, but still needs doing. Search
+   this file for "<Review" to find them.
 ---------------------------------------------------------- */
-function Fill({ children }) {
-  return <mark className="privacy__todo">[FILL IN: {children}]</mark>;
-}
+const POLICY = {
+  updated: "[FILL IN: date]",
+  retention: '[FILL IN: how long, e.g. "up to 2 years after our last contact"]',
+  responseTime: "[FILL IN: number of days]",
+};
+
 function Review({ children }) {
+  if (!SHOW_PLACEHOLDERS) return null;
   return <mark className="privacy__todo">[REVIEW: {children}]</mark>;
 }
 
@@ -17,7 +28,7 @@ export function Privacy() {
     <section className="section">
       <div className="shell privacy">
         <h1 className="heading-xl">Privacy Policy</h1>
-        <p className="privacy__updated">Last updated: <Fill>date</Fill></p>
+        {hasValue(POLICY.updated) && <p className="privacy__updated">Last updated: <Content value={POLICY.updated} /></p>}
 
         <p>
           This page explains what Prime Meridian Realty collects when you send us a message through
@@ -59,24 +70,31 @@ export function Privacy() {
           link, that website receives this information too, under its own privacy policy.
         </p>
 
-        <h3>How long we keep it</h3>
-        <p>
-          We keep your message for <Fill>how long, e.g. "up to 2 years after our last contact"</Fill>,
-          then delete it.
-        </p>
+        {hasValue(POLICY.retention) && (
+          <>
+            <h3>How long we keep it</h3>
+            <p>
+              We keep your message for <Content value={POLICY.retention} />, then delete it.
+            </p>
+          </>
+        )}
 
         <h3>Asking us to delete your data</h3>
         <p>
-          To ask what we hold about you, or to have it corrected or deleted, email us
-          at <Fill>contact email address</Fill> from the address you contacted us with. We'll respond
-          within <Fill>number of days</Fill>.
+          To ask what we hold about you, or to have it corrected or deleted,{" "}
+          {hasValue(COMPANY.email)
+            ? <>email us at <Content value={COMPANY.email} /> from the address you contacted us with.</>
+            : <>send us a message through our <Link to="/contact">Contact page</Link>.</>}
+          {hasValue(POLICY.responseTime) && <> We'll respond within <Content value={POLICY.responseTime} />.</>}
         </p>
-        <p>
-          <Review>
-            have this page checked against the Philippine Data Privacy Act of 2012 (RA 10173),
-            including whether you need to name a data protection officer here
-          </Review>
-        </p>
+        {SHOW_PLACEHOLDERS && (
+          <p>
+            <Review>
+              have this page checked against the Philippine Data Privacy Act of 2012 (RA 10173),
+              including whether you need to name a data protection officer here
+            </Review>
+          </p>
+        )}
       </div>
     </section>
   );

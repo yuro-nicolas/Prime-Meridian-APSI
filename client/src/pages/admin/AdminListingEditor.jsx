@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { api } from "../../lib/api";
+import { api, onLoginRestored } from "../../lib/api";
 import { PropertyForm } from "../../components/properties/PropertyForm";
 import { EMPTY_PROPERTY } from "../../components/properties/propertyFormConstants";
 import { Button } from "../../components/ui/Button";
@@ -26,6 +26,17 @@ export function AdminListingEditor({ mode }) {
   const [initialValues, setInitialValues] = useState(mode === "add" ? EMPTY_PROPERTY : null);
   const [loadStatus, setLoadStatus] = useState(mode === "add" ? "ready" : "loading");
   const [formError, setFormError] = useState(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+
+  // After logging back in, clear the "log in again" message, and retry
+  // if the listing couldn't load. A loaded form keeps what's been typed.
+  useEffect(() => onLoginRestored(() => {
+    setFormError(null);
+    setLoadStatus((current) => {
+      if (current === "error") setLoadAttempt((n) => n + 1);
+      return current === "error" ? "loading" : current;
+    });
+  }), []);
 
   useEffect(() => {
     if (mode !== "edit") return;
@@ -38,7 +49,7 @@ export function AdminListingEditor({ mode }) {
       })
       .catch(() => { if (!cancelled) setLoadStatus("error"); });
     return () => { cancelled = true; };
-  }, [mode, id]);
+  }, [mode, id, loadAttempt]);
 
   async function handleSubmit(data) {
     setFormError(null);
