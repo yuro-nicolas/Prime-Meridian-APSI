@@ -19,11 +19,9 @@ export function AboutUs() {
           <div className="about-intro__grid">
             <div>
               <h1 className="heading-xl">About Prime Meridian Realty</h1>
-              {hasValue(COMPANY.established) && (
-                <p className="about-intro__established">Established <Content value={COMPANY.established} /></p>
-              )}
               <p className="about-intro__text">
-                Prime Meridian Realty is a real estate professional-services firm providing
+                {hasValue(COMPANY.established) ? <>Established on <Content value={COMPANY.established} />, Prime Meridian Realty</> : "Prime Meridian Realty"} is
+                a real estate professional-services firm providing
                 assistance in property transactions, real estate documentation, title transfer, and
                 amicable settlement of real estate disputes.
               </p>
@@ -61,17 +59,20 @@ export function AboutUs() {
       {BROKER_READY && (
         <section className="about-broker band band--white">
           <div className="shell">
-            <SectionLabel>Meet the broker</SectionLabel>
+            <SectionLabel>Our Proprietor</SectionLabel>
             <div className="about-broker__grid">
               <BrokerPortrait />
               <div>
                 <h2 className="heading-xl"><Content value={BROKER.name} /></h2>
                 {hasValue(BROKER.title) && <p className="about-broker__title"><Content value={BROKER.title} /></p>}
-                {hasValue(BROKER.bio) && <p className="about-broker__bio"><Content value={BROKER.bio} /></p>}
+                {BROKER.bio.filter(hasValue).map((paragraph) => <p className="about-broker__bio" key={paragraph}><Content value={paragraph} /></p>)}
                 {CREDENTIALS.length > 0 && (
-                  <ul className="about-broker__credentials">
-                    {CREDENTIALS.map((c) => <li key={c}><Content value={c} /></li>)}
-                  </ul>
+                  <>
+                    <h3 className="about-broker__credentials-title">Professional Credentials</h3>
+                    <ul className="about-broker__credentials">
+                      {CREDENTIALS.map((c) => <li key={c}><Content value={c} /></li>)}
+                    </ul>
+                  </>
                 )}
               </div>
             </div>

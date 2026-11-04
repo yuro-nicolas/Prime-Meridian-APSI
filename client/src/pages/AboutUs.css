@@ -26,8 +26,9 @@
 .about-broker .fill-in, .about-intro .fill-in { font-size: 1rem; }
 .about-broker h2 .fill-in { font-family: var(--font-body); letter-spacing: normal; }
 .about-broker__title { margin-top: var(--space-1); font-size: 1.125rem; font-weight: 600; color: var(--accent-dark); }
-.about-broker__bio { max-width: 62ch; margin-top: var(--space-3); color: var(--ink-soft); }
-.about-broker__credentials { margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.about-broker__bio { max-width: 62ch; margin-top: var(--space-2); color: var(--ink-soft); }
+.about-broker__credentials-title { margin-top: var(--space-4); font-size: 1.25rem; font-weight: 700; }
+.about-broker__credentials { margin: var(--space-2) 0 0; padding: 0; list-style: none; }
 .about-broker__credentials li { padding: 14px 0; border-top: 1px solid var(--line); }
 
 .about-broker + .about-cta { margin-top: var(--section-gap); }

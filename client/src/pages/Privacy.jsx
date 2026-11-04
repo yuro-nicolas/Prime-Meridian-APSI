@@ -1,16 +1,16 @@
 import { Link } from "react-router-dom";
-import { COMPANY, hasValue, SHOW_PLACEHOLDERS } from "../lib/siteContent";
+import { EMAILS } from "../lib/contact";
+import { hasValue, SHOW_PLACEHOLDERS } from "../lib/siteContent";
 import { Content } from "../components/ui/Content";
 import "./Privacy.css";
 
 /* ---------------------------------------------------------
    Each [FILL IN: ...] below is hidden on the page, along with its
-   sentence or section, until it's replaced. The contact email comes
-   from siteContent.js. Until it's set, the page sends people to the
-   Contact page instead.
+   sentence or section, until it's replaced. The contact email is the
+   first one in siteContent.js.
 
-   Each <Review> note is also hidden, but still needs doing. Search
-   this file for "<Review" to find them.
+   Each <Review> note is hidden on the page, but still needs doing.
+   Search this file for "<Review" to find them.
 ---------------------------------------------------------- */
 const POLICY = {
   updated: "[FILL IN: date]",
@@ -82,8 +82,8 @@ export function Privacy() {
         <h3>Asking us to delete your data</h3>
         <p>
           To ask what we hold about you, or to have it corrected or deleted,{" "}
-          {hasValue(COMPANY.email)
-            ? <>email us at <Content value={COMPANY.email} /> from the address you contacted us with.</>
+          {EMAILS[0]
+            ? <>email us at <a href={EMAILS[0].href}>{EMAILS[0].address}</a> from the address you contacted us with, or send us a message through our <Link to="/contact">Contact page</Link>.</>
             : <>send us a message through our <Link to="/contact">Contact page</Link>.</>}
           {hasValue(POLICY.responseTime) && <> We'll respond within <Content value={POLICY.responseTime} />.</>}
         </p>

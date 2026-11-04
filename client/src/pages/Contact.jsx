@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { api } from "../lib/api";
-import { PHONE, PHONE_HREF } from "../lib/contact";
+import { EMAILS, PHONES } from "../lib/contact";
 import { COMPANY, hasValue } from "../lib/siteContent";
 import { InquiryForm } from "../components/connect/InquiryForm";
 import { Content } from "../components/ui/Content";
@@ -37,8 +37,16 @@ export function Contact() {
     : "How can we help?";
 
   const details = [
-    { label: "Phone", value: PHONE, content: PHONE_HREF ? <a href={PHONE_HREF}>{PHONE}</a> : <Content value={PHONE} /> },
-    { label: "Email", value: COMPANY.email, content: <Content value={COMPANY.email} /> },
+    {
+      label: PHONES.length > 1 ? "Phone numbers" : "Phone",
+      value: PHONES.length > 0,
+      content: PHONES.map(({ number, href }) => <span className="contact-details__line" key={number}>{href ? <a href={href}>{number}</a> : <Content value={number} />}</span>),
+    },
+    {
+      label: EMAILS.length > 1 ? "Email addresses" : "Email",
+      value: EMAILS.length > 0,
+      content: EMAILS.map(({ address, href }) => <span className="contact-details__line" key={address}>{href ? <a href={href}>{address}</a> : <Content value={address} />}</span>),
+    },
     { label: "Office", value: COMPANY.address, content: <Content value={COMPANY.address} /> },
     { label: "Response time", value: COMPANY.responseTime, content: <Content value={COMPANY.responseTime} /> },
   ].filter((d) => hasValue(d.value));
