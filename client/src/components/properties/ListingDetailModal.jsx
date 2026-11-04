@@ -25,6 +25,9 @@ export function ListingDetailModal({ propertyId, onClose }) {
 
   useEffect(() => {
     function onKeyDown(e) {
+      // The full screen photo view handles its own keys.
+      if (document.querySelector(".lightbox")) return;
+
       // The message form can open on top of this popup. While it's
       // open, it owns the keyboard: Escape closes only the form.
       const form = document.querySelector(".connect-modal");

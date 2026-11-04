@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { fmtArea, fmtPrice, propertyLocation, propertyName, parsePhotoUrls, parseFeatures, photoUrl } from "../../lib/api";
 import { PHONE, PHONE_HREF } from "../../lib/contact";
 import { Content } from "../ui/Content";
 import { StatusBadge } from "../ui/StatusBadge";
 import { ConnectModal } from "../connect/ConnectModal";
 import { HouseIllustration } from "../ui/HouseIllustration";
+import { PhotoLightbox } from "./PhotoLightbox";
 import "./ListingDetailBody.css";
 
 /**
@@ -20,6 +21,8 @@ export function ListingDetailBody({ property: p, inModal = false }) {
   const features = parseFeatures(p.other_features);
   const [activePhoto, setActivePhoto] = useState(0);
   const [showContact, setShowContact] = useState(false);
+  const [fullScreen, setFullScreen] = useState(false);
+  const closeFullScreen = useCallback(() => setFullScreen(false), []);
   const price = fmtPrice(p.price) || "Price on request";
   const name = propertyName(p);
   const location = propertyLocation(p);
@@ -39,7 +42,22 @@ export function ListingDetailBody({ property: p, inModal = false }) {
       <div className="detail__gallery">
         <div className="detail__figure">
           {photos.length > 0
-            ? <img src={photoUrl(photos[activePhoto], 1400)} alt={`${name}, photo ${activePhoto + 1} of ${photos.length}`} width="1280" height="720" />
+            ? (
+              <button
+                type="button"
+                className="detail__zoom"
+                onClick={() => setFullScreen(true)}
+                aria-label={`View photo ${activePhoto + 1} of ${photos.length} full screen`}
+              >
+                <img src={photoUrl(photos[activePhoto], 1400)} alt="" width="1280" height="720" />
+                <span className="detail__zoom-hint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                  </svg>
+                  Full screen
+                </span>
+              </button>
+            )
             : <HouseIllustration style={p.style} />}
           {p.status && <span className="detail__status"><StatusBadge status={p.status} /></span>}
           {photos.length > 1 && (
@@ -149,6 +167,16 @@ export function ListingDetailBody({ property: p, inModal = false }) {
           </p>
         </aside>
       </div>
+
+      {fullScreen && (
+        <PhotoLightbox
+          photos={photos}
+          index={activePhoto}
+          name={name}
+          onIndexChange={setActivePhoto}
+          onClose={closeFullScreen}
+        />
+      )}
 
       {showContact && (
         <ConnectModal
