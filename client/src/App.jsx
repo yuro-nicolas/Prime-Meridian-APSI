@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import { Layout } from "./components/layout/Layout";
+import { ScrollToTop } from "./components/layout/ScrollToTop";
 import { Home } from "./pages/Home";
 import { Listings } from "./pages/Listings";
 import { ListingDetail } from "./pages/ListingDetail";
@@ -26,9 +27,13 @@ export default function App() {
   // on screen, filters and all, with the listing as a popup on top. A
   // shared /listings/:id link has no such page, so it gets the full one.
   const openedFrom = location.state?.backgroundLocation;
+  // The page actually on screen: with a popup open, that's the page
+  // underneath, so opening or closing a popup doesn't count as a change.
+  const page = openedFrom || location;
 
   return (
     <>
+    <ScrollToTop pathname={page.pathname} hash={page.hash} />
     <Analytics mode={import.meta.env.PROD ? "production" : "development"} beforeSend={skipAdminPages} />
     <Routes location={openedFrom || location}>
       {/* Public site — Header (with the hamburger + nav), Footer, and
